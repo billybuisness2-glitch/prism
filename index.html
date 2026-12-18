@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism vision trainer</title>
+<meta name="claude:search" content="A minimal visual warm-up for gamers: an Eye Check quiz that builds a plan, eye drills (Flash Scan, Spot It, Sharp Eye, Lock On, Snap, Glide, Reflex, Count, Odd One and Peek), a Daily Run that rotates drills, a guided eye break, a before-and-after clarity check, a daily shared run, ranks and a leaderboard, and the studies behind each drill. Each drill adapts its difficulty and times flashes by screen frames. Clear frosted glass over near-black with faint light patterns and white crystal lettering; like a brain-training app for esports vision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060606;--ink:#f5f5f2;--dim:#a3a7ad;--acc:#ffffff;--ice:#d9dde2;--cob:#7f868f;--ok:#8ef0b8;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{background:#050505}
+body{background:
+  radial-gradient(80vw 45vw at 50% -12%,rgba(255,255,255,.10),transparent 60%) no-repeat,
+  repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#141414 0%,#0a0a0a 45%,#050505 100%);
+  background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Inter Tight",sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;margin:0}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.08);border-radius:30px;backdrop-filter:blur(28px) saturate(180%) brightness(1.08);-webkit-backdrop-filter:blur(28px) saturate(180%) brightness(1.08);box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),inset -1px -1px 0 rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.05),0 1px 0 rgba(0,0,0,.4),0 34px 70px -28px rgba(0,0,0,.75)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+button{font:600 16px Inter,sans-serif;color:var(--ink);border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border-radius:999px;min-height:44px;padding:10px 20px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -10px rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+button:hover{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.1))}button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+button.go{background:linear-gradient(180deg,#fbfcfd,#d4d9de 46%,#a3aab2 54%,#e6e9ec);border-color:rgba(255,255,255,.55);color:#0a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 28px -10px rgba(255,255,255,.6)}button.go:hover{background:linear-gradient(180deg,#ffffff,#e2e6ea 46%,#b6bcc3 54%,#f2f4f6)}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;padding:12px max(4vw,16px)}
+nav #snd{min-height:40px;padding:6px 14px;font-size:14px;flex:none}@media(max-width:640px){nav #snd{display:none}}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:999px}
+nav .logo{font:600 26px "Inter Tight",sans-serif;background:linear-gradient(170deg,#ffffff,#c9ced4 40%,#7f868f 55%,#eef1f4);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav .tabs a{flex:none}nav #acct{min-height:40px;padding:6px 16px;font-size:15px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+nav a:focus-visible{outline:3px solid var(--ice)}
+@media(max-width:640px){nav .logo,nav #acct{display:none}nav .in{padding-left:8px;justify-content:center}nav .tabs{margin:0;max-width:100%}nav .in{justify-content:flex-start}nav a{padding:8px 7px;font-size:13px}}
+.view[hidden]{display:none}
+</style>
+<nav><div class="in glass"><span class="logo"><svg class="pmark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M12 3 L22 21 H2 Z" fill="none" stroke="#e9edf1" stroke-width="1.5"/><path d="M13 13 L26 9" stroke="#f5f7fa" stroke-width="1.2"/><path d="M13 13 L26 13" stroke="#5EEBFF" stroke-width="1.2"/><path d="M13 13 L26 17" stroke="#A78BFA" stroke-width="1.2"/></svg>PRISM</span><div class="tabs">
+  <a href="#home" data-v="home">Home</a><a href="#exercises" data-v="exercises">Exercises</a><a href="#quiz" data-v="quiz">Eye Check</a><a href="#daily" data-v="daily">Daily Run</a><a href="#leaderboard" data-v="leaderboard">Leaderboard</a><a href="#pricing" data-v="pricing">Pricing</a>
+</div><button id="snd" aria-pressed="true" title="Sound">Sound on</button><button id="acct">Sign in</button></div></nav>
+
+<style>
+/* ---- Home: what PRISM is + the research ---- */
+.hero2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,720px)}
+@media(max-width:860px){.hero2 .wrap{grid-template-columns:minmax(0,1fr);min-height:0}}
+.hero2 h1{font-size:clamp(48px,7vw,96px);line-height:.98;margin:0 0 18px}
+.hero2 p{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:44ch;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+a.btn.go{background:linear-gradient(180deg,#ffffff,#d9dde2);color:#0d0e10;box-shadow:inset 0 1px 0 #fff,0 10px 24px -12px rgba(0,0,0,.6)}
+a.btn:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.shot{padding:10px;border-radius:34px}
+.shot{position:relative}
+#lens{display:block;width:100%;aspect-ratio:600/380;border-radius:26px;background:#0a0b0d;cursor:none;touch-action:pan-y}
+#lenstag{position:absolute;left:30px;bottom:24px;font-size:13px;font-weight:600;color:rgba(246,248,250,.7);pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.statstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);padding:clamp(24px,4vw,44px) 0}
+@media(max-width:700px){.statstrip{grid-template-columns:minmax(0,1fr)}}
+.statstrip b{display:block;font:600 clamp(52px,7vw,96px)/1 "Inter Tight",sans-serif;background:linear-gradient(172deg,#ffffff 0%,#d3d7dc 30%,#8a9098 50%,#f1f3f5 68%,#aab0b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.statstrip span{color:var(--dim);max-width:28ch;display:block}
+.statnote{color:var(--dim);font-size:14px;margin:14px 0 0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.sec h2{font-size:clamp(32px,4.4vw,56px);margin:0 0 10px}
+.sec .lead{color:var(--dim);max-width:56ch;margin:0 0 28px;font-size:18px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:1px solid rgba(255,255,255,.14)}
+.skills div{padding:22px 20px 22px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.skills b{display:block;font:600 26px "Inter Tight",sans-serif;margin-bottom:6px}.skills span{color:var(--dim)}
+.studies{display:flex;flex-direction:column}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;padding:24px 0;border-top:1px solid rgba(255,255,255,.14)}
+@media(max-width:760px){.study{grid-template-columns:minmax(0,1fr)}}
+.study h3{margin:0;font:600 24px/1.15 "Inter Tight",sans-serif}.study small{display:block;margin-top:6px;color:var(--dim);font-size:14px}
+.study p{margin:0;color:var(--dim)}.study a{color:var(--ink)}
+.finep{font-size:13px;line-height:1.5;color:var(--dim);opacity:.8;max-width:80ch;margin:22px 0 0}
+.hero2 .wrap{min-height:min(72vh,640px)}
+.res h2{font-size:clamp(28px,3.6vw,44px);margin:28px 0 8px}
+.hero2 p{margin-bottom:30px}
+a.quiet{color:var(--dim);text-decoration:none;font-weight:600;padding:12px 14px;min-height:48px;display:inline-flex;align-items:center}a.quiet:hover{color:var(--ink)}
+.mini .wrap{display:flex;flex-direction:column;gap:8px;padding-bottom:40px}
+.drl{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:640px){.drl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.drl b{display:block;font:600 18px "Inter Tight",sans-serif}.drl span{color:var(--dim);font-size:14px}
+.res summary{cursor:pointer;color:var(--dim);font-weight:600;padding:12px 0;list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.res summary::-webkit-details-marker{display:none}.res summary::after{content:"+";font-size:18px;transition:transform .25s}.res[open] summary::after{transform:rotate(45deg)}
+.res summary:hover{color:var(--ink)}.res summary:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:6px}
+.honest{margin-top:8px;padding:22px 26px}.honest p{margin:0;color:var(--dim)}.honest b{color:var(--ink)}
+</style>
+<div class="view" id="v-home">
+<section class="band hero2"><div class="wrap">
+  <div>
+    <h1>See it clearer.</h1>
+    <p>A five-minute eye warm-up before you play.</p>
+    <div class="row"><a class="btn go" href="#exercises">Start warm-up</a><a class="quiet" href="#daily">Today's run →</a><a class="quiet" href="#quiz">Eye check →</a></div>
+  </div>
+  <div class="beamwrap glass"><canvas id="beam" role="img" aria-label="A beam of white light enters a glass prism and splits into chrome, cyan and violet rays that land on a target."></canvas></div>
+</div></section>
+<section class="band mini"><div class="wrap">
+  <ul class="drl"><li><b>Flash Scan</b><span>Speed</span></li><li><b>Spot It</b><span>Search</span></li><li><b>Sharp Eye</b><span>Clarity</span></li><li><b>Lock On</b><span>Tracking</span></li></ul>
+  <div class="res"><h2>The research</h2>
+  <div class="studies">
+    <div class="study"><div><h3>Processing speed</h3><small>ACTIVE trial · Ball et al., JAMA, 2002 · 2,832 adults</small></div><p>Speed-of-processing training used shrinking display times, distractors and targets spread wide. It produced the largest gains of any training tested, and most people kept them two years later. <a href="https://doi.org/10.1001/jama.288.18.2271">Read the study</a></p></div>
+    <div class="study"><div><h3>Action-game attention</h3><small>Bediou et al., Psychological Bulletin, 2018 · meta-analysis</small></div><p>Training with fast, unpredictable action games improved spatial skills and the ability to direct attention. That's why every PRISM drill is fast and unpredictable. <a href="https://doi.org/10.1037/bul0000130">Read the study</a></p></div>
+    <div class="study"><div><h3>Faint detail</h3><small>Deveau et al., Current Biology, 2014 · baseball players</small></div><p>Players trained to spot faint striped targets reported sharper vision and better results on the field. Sharp Eye uses the same kind of target. <a href="https://doi.org/10.1016/j.cub.2014.01.004">Read the study</a></p></div>
+    <div class="study"><div><h3>Tracking</h3><small>Romeas et al., Psychology of Sport and Exercise, 2016 · soccer players</small></div><p>Training to track several moving objects improved players' passing decisions. Lock On is built the same way. <a href="https://doi.org/10.1016/j.psychsport.2015.06.002">Read the study</a></p></div>
+  </div>
+  <p class="finep">PRISM trains and measures the visual skills described above. The studies show strong, lasting gains on the trained tasks; how much those gains carry over into in-game performance is still being researched. The clarity check is how the screen feels to you, not an eye test.</p>
+  </div>
+</div></section>
+</div>
+
+<style>
+/* ---- Exercises: invest in your game ---- */
+.ex .wrap{display:flex;flex-direction:column;gap:22px}
+.exh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+@media(max-width:860px){.exh{grid-template-columns:minmax(0,1fr)}}
+.exh h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;margin:0 0 14px}
+.exh>div>p{color:var(--dim);font-size:18px;max-width:42ch;margin:0}
+.pv{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.pv>small{color:var(--dim);font-weight:600}
+.meta2{margin:0;color:var(--dim);font-size:14px}
+#exgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.exsub h2{font-size:clamp(28px,3.4vw,40px);margin:18px 0 6px}.exsub p{color:var(--dim);margin:0}
+.brk>div:last-child{display:flex;justify-content:flex-end}@media(max-width:760px){.brk>div:last-child{justify-content:flex-start}}
+#exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.pos{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.pos h3{margin:0;font:600 28px "Inter Tight",sans-serif}.pos .sk{color:var(--dim);font-weight:600}
+.pos .rkb{grid-column:2;grid-row:1/3;justify-self:end;font-weight:600;min-width:max-content}
+.pos>svg{grid-column:1/3;width:100%;height:64px;margin:10px 0 4px}
+.pos .nums{grid-column:1/3;display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:14px}
+.pos .nums b{color:var(--ink);font-weight:700}
+.pos .up{color:var(--ok)}
+.pos .ft{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.pos .ft p{margin:0;color:var(--dim);font-size:14px;max-width:34ch}
+.spotc{padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:center}
+@media(max-width:760px){.spotc{grid-template-columns:minmax(0,1fr)}}
+.spotc h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 10px}.spotc p{color:var(--dim);margin:0 0 10px}
+#copied{color:var(--ok);font-size:14px}
+</style>
+<div class="view" id="v-exercises" hidden>
+<section class="band ex"><div class="wrap">
+  <header class="exh">
+    <div><h1>Warm up your eyes.</h1><p>Run all four drills before you queue, or pick the one you need. Each skill builds its own rank, one run at a time.</p></div>
+    <div class="pv glass"><small>Portfolio rank</small><div id="rkbig"></div><div class="rr"><i><u id="rrbar"></u></i><small id="rrtxt"></small></div><p class="meta2" id="ptype"></p>
+      <div class="row"><button class="go" id="daily">Full warm-up</button><button id="copy">Copy my rank</button><span id="copied"></span></div>
+      <p class="meta2" id="clar"></p>
+      <p class="meta2"><span id="streak">0</span>-day streak · <span id="hz">–</span> Hz screen</p></div>
+  </header>
+  <div id="exgrid"></div>
+  <div class="exsub"><h2>Focus drills</h2><p>Snap, Glide, and the four drills that rotate as the Daily Run: Reflex, Count, Odd One and Peek. Practice them here any time. They don't count toward your rank.</p></div>
+  <div id="exgrid2"></div>
+  <div class="spotc glass brk"><div><h2>Eye break</h2><p>Ninety seconds, guided: slow blinks, a long look into the distance and near-to-far focus switches. Do it between matches or whenever your eyes feel dry or tired.</p></div><div><button class="go" id="eyebrk">Start eye break</button></div></div>
+  <div class="spotc glass"><div><h2>Your blind spots</h2><p>From every Flash Scan: how often you catch the enemy in each direction. Brighter means more reliable.</p><p id="spotnote"></p></div>
+    <svg id="spot" viewBox="-130 -130 260 260" role="img" aria-label="Detection rate by screen direction" style="width:100%;max-width:340px;display:block;margin:0 auto"></svg></div>
+</div></section>
+</div>
+
+<style>
+/* ---- shared: rank badges, RR bar, daily list ---- */
+.bdg{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.bdg em{font-style:normal}
+#rkbig .bdg{font:600 clamp(40px,5.6vw,72px)/1 "Inter Tight",sans-serif;gap:16px;white-space:normal}
+#rkbig .bdg em,#dfrank .bdg em{background:linear-gradient(172deg,#ffffff 0%,#d3d7dc 30%,#8a9098 50%,#f1f3f5 68%,#aab0b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rr{display:flex;flex-direction:column;gap:6px}.rr i{height:8px;border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden}.rr i u{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#8a9098,#ffffff);transition:width .6s ease}.rr small{color:var(--dim);font-weight:600}
+#dfrank{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:600}#dfrank:empty{display:none}
+#dfrank .bdg{font:600 22px "Inter Tight",sans-serif}#dfrank small{color:var(--dim);font-weight:600}
+#dftop{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}#dftop:empty{display:none}
+#dftop li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:15px}
+#dftop li.me{outline:1.5px solid rgba(255,255,255,.6)}#dftop .n{color:var(--dim);font-weight:700}#dftop .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dftop .v{font-weight:700}
+/* ---- Daily Run ---- */
+.dly .wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.dly h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;margin:0}
+.dly .lead{color:var(--dim);font-size:18px;max-width:52ch;margin:0}
+.dcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding:clamp(22px,3.4vw,40px)}
+@media(max-width:760px){.dcard{grid-template-columns:minmax(0,1fr)}}
+.dfr{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+#dfval{font:600 clamp(56px,8vw,96px)/1 "Inter Tight",sans-serif;background:linear-gradient(172deg,#ffffff 0%,#d3d7dc 30%,#8a9098 50%,#f1f3f5 68%,#aab0b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#dfnote{color:var(--dim);font-size:14px;font-weight:500}
+#dfname b{display:block;font:600 26px "Inter Tight",sans-serif}#dfname span{color:var(--dim);font-size:15px}
+#dfcopy[hidden]{display:none}
+.dtop h2{font:600 24px "Inter Tight",sans-serif;margin:0 0 10px}
+#dftopempty{color:var(--dim);margin:0}
+</style>
+<div class="view" id="v-daily" hidden>
+<section class="band dly"><div class="wrap">
+  <h1>Daily Run.</h1>
+  <p class="lead">A new drill every day, identical for every player. You get one official attempt, then see where you placed against everyone who played today.</p>
+  <div class="dcard glass">
+    <div class="dfr"><small style="color:var(--dim);font-weight:600" id="dfdate"></small><div id="dfname"></div><b id="dfval">–</b><div id="dfrank"></div><small id="dfnote"></small><div class="row"><button class="go" id="dfplay">Play today's run</button><button id="dfcopy" hidden>Copy result</button></div></div>
+    <div class="dtop"><h2>Today's top 10</h2><ol id="dftop" aria-label="Today's top runs"></ol><p id="dftopempty">No runs yet today. Be the first.</p></div>
+  </div>
+</div></section>
+</div>
+
+<style>
+.playv .wrap{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;overflow:hidden;padding:0}
+#cv{display:block;width:100%;height:clamp(380px,70vh,720px);touch-action:none;cursor:crosshair}
+#skip{position:absolute;z-index:4;top:10px;right:12px;min-height:40px;padding:6px 16px;font-size:15px}#skip[hidden]{display:none}
+#hud{position:absolute;left:16px;right:150px;top:14px;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dim);pointer-events:none}
+#hud b{color:var(--ink)}
+#msg{position:absolute;left:0;right:0;top:48px;text-align:center;font-weight:600;font-size:17px;pointer-events:none;padding:0 16px}
+#ans{position:absolute;z-index:3;left:0;right:0;bottom:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 16px}
+#ans button{min-width:130px;font-size:17px}
+#ans.scale button{min-width:48px;padding:10px 0;width:52px}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(20px,5vw,56px);background:linear-gradient(90deg,rgba(8,8,8,.82),rgba(8,8,8,.3) 70%,transparent)}
+#ov[hidden]{display:none}
+#ov h2{font-size:clamp(36px,6vw,72px);max-width:12ch}
+#ov p{color:var(--dim);max-width:44ch;margin:12px 0 20px}
+#ov .big{font-size:clamp(64px,12vw,140px);color:var(--acc)}
+#ov .row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<style>
+.qz .wrap{max-width:860px;margin:0 auto}
+.qcard{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:18px}
+.qprog{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.qprog u{display:block;height:100%;background:var(--chrome);transition:width .4s cubic-bezier(.34,1.56,.64,1)}
+.qstep{font:600 13px Inter,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.qcard h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06}
+.qcard h1,.exsub h2{background:linear-gradient(180deg,#ffffff 0%,#e6e9ed 45%,#a3aab3 75%,#eef0f3 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.qcard>p{color:var(--dim);margin:0;max-width:60ch}
+.qopts{display:flex;flex-direction:column;gap:10px}
+.qopts button{display:flex;justify-content:space-between;align-items:center;text-align:left;border-radius:16px;padding:14px 18px;min-height:56px;font-size:17px;animation:qin .45s cubic-bezier(.34,1.56,.64,1) both}
+.qopts button small{color:var(--dim);font-weight:600;font-variant-numeric:tabular-nums}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:999px}.chips button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1));border-color:rgba(255,255,255,.6)}
+.qrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qbars{display:flex;flex-direction:column;gap:14px}
+.qb{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 48px;gap:14px;align-items:center}
+@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr) 44px}.qb i{grid-column:1/-1;grid-row:2}}
+.qb b{font-weight:600}.qb span{display:block;color:var(--dim);font-size:13px}
+.qb i{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}.qb i u{display:block;height:100%;background:var(--chrome);border-radius:8px}
+.qb em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.qb.top b{color:#fff}.qb.top i{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.qplan{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;counter-reset:p}
+.qplan li{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);display:flex;gap:12px;align-items:baseline}
+.qplan li::before{counter-increment:p;content:counter(p);font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+.qplan li span{color:var(--dim);font-size:14px}
+.qnote{font-size:13px;color:var(--dim);border-top:1px solid rgba(255,255,255,.1);padding-top:14px;margin:0}
+</style>
+<div class="view" id="v-quiz" hidden>
+<section class="band qz"><div class="wrap"><div class="qcard glass" id="qbox" aria-live="polite"></div></div></section>
+</div>
+
+<div class="view" id="v-play" hidden>
+<section class="band playv"><div class="wrap">
+  <section class="stage glass" aria-label="Training area">
+    <canvas id="cv"></canvas>
+    <button id="skip" hidden>Skip drill ›</button>
+    <div id="hud"><span id="hl"></span><span id="hr"></span></div>
+    <div id="msg"></div>
+    <div id="ans"></div>
+    <div id="ov"></div>
+  </section>
+</div></section>
+</div>
+
+<style>
+.lb .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.lb .wrap{grid-template-columns:minmax(0,1fr)}}
+.lb h1{grid-column:1/-1;font-size:clamp(40px,6vw,72px)}
+.board{padding:clamp(14px,2.4vw,24px)}
+.lr{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:18px}
+.lr+.lr{margin-top:6px}
+.lr .n{font:600 20px "Inter Tight",sans-serif;color:var(--dim);text-align:center}
+.lr .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .r{color:var(--dim);font-size:14px}
+.lr .s{font:600 22px "Inter Tight",sans-serif}
+.lr.top{background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.04))}.lr.top .n{color:var(--acc)}
+.lr.me{outline:2px solid var(--ice);outline-offset:-2px}
+#lbnote{color:var(--dim);margin:10px 4px 0}
+.acct{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:12px}
+.acct h2{font-size:32px}
+.acct p{margin:0;color:var(--dim)}
+.acct form{display:flex;gap:8px;flex-wrap:wrap}
+.acct input{flex:1 1 160px;font:16px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 18px;min-height:44px}
+.acct input:focus-visible{outline:3px solid var(--ice)}
+.acct a{color:var(--acc);font-weight:700}
+.acct .me{font:600 clamp(30px,4vw,44px)/1.05 "Inter Tight",sans-serif;overflow-wrap:anywhere}
+</style>
+<div class="view" id="v-leaderboard" hidden>
+<section class="band lb"><div class="wrap">
+  <h1>Leaderboard</h1>
+  <div class="board glass"><div id="lbrows"></div><p id="lbnote">Loading the leaderboard…</p></div>
+  <div class="acct glass" id="acctbox"><h2>Your account</h2><p>Connecting…</p></div>
+</div></section>
+</div>
+
+<style>
+.pr .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;max-width:980px}
+@media(max-width:760px){.pr .wrap{grid-template-columns:minmax(0,1fr)}}
+.pr h1{grid-column:1/-1;font-size:clamp(40px,6vw,72px)}
+.pr .lead{grid-column:1/-1;color:var(--dim);margin:-6px 0 6px;max-width:60ch}
+.plan{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.plan h2{font-size:30px}
+.plan .price{font:600 clamp(56px,8vw,84px)/1 "Inter Tight",sans-serif}
+.plan .price small{font:600 16px Inter,sans-serif;color:var(--dim);margin-left:6px}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:2.5px solid #d9dde2;border-bottom:2.5px solid #d9dde2;transform:rotate(-45deg)}
+.plan button{margin-top:auto}
+.plan.pro{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 55%,rgba(255,255,255,.08))}
+.plan.pro .price{background:linear-gradient(175deg,#ffffff,#c9ced4 38%,#7f868f 55%,#eef1f4 75%,#a7adb5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan .tagl{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.25);color:#eef1f4}
+#buynote{color:var(--dim);font-size:14px;margin:0;min-height:1.5em}
+</style>
+<div class="view" id="v-pricing" hidden>
+<section class="band pr"><div class="wrap">
+  <h1>Pricing</h1>
+  <p class="lead">Pay once and keep Pro forever. No subscription.</p>
+  <div class="plan glass">
+    <h2>Free</h2>
+    <div class="price">$0</div>
+    <ul><li>All four drills</li><li>Daily workout and streaks</li><li>Ranked divisions and skill ranks</li><li>Global leaderboard</li></ul>
+    <button onclick="location.hash='exercises'">Start training</button>
+  </div>
+  <div class="plan glass pro">
+    <span class="tagl">One-time purchase</span>
+    <h2>PRISM Pro</h2>
+    <div class="price">$9.99<small>once, forever</small></div>
+    <ul><li>Everything in Free</li><li>Pro drills: harder modes and longer sessions</li><li>Full stats history and progress charts</li><li>Game packs with drills tuned for popular shooters</li><li>Exclusive color themes</li><li>Every future Pro update included</li></ul>
+    <button class="go" id="buy">Get Pro for $9.99</button>
+    <p id="buynote"></p>
+  </div>
+</div></section>
+</div>
+
+
+<style>
+/* ---- Clear glass theme: overrides everything above. Change the look here. ---- */
+:root{color-scheme:dark;--bg:#07080a;--ink:#f6f8fa;--dim:#a9afb7;--acc:#ffffff;--ice:#d6ecff;--cob:#8a9098;--ok:#a6f4d6;
+  --edge:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.14) 24%,rgba(190,235,255,.45) 48%,rgba(255,255,255,.06) 66%,rgba(255,220,242,.4) 84%,rgba(255,255,255,.75) 100%);
+  --crystal:linear-gradient(172deg,#ffffff 0%,#eaf5ff 32%,#9ea9b5 50%,#ffffff 66%,#d3e3f0 100%)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+html{background:#07080a}
+/* the ground: near-black with soft light pools and a faint caustic net, so the glass has light to bend */
+body{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M0 90C90 40 160 150 280 100S470 30 560 90'/%3E%3Cpath d='M0 250C120 300 200 190 300 240S460 330 560 250'/%3E%3Cpath d='M0 420C80 370 210 470 300 410S480 360 560 420'/%3E%3Cpath d='M110 0C60 110 170 190 120 280S40 460 110 560'/%3E%3Cpath d='M390 0C450 120 340 200 400 290S490 450 390 560'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(46vw 34vw at 18% 8%,rgba(255,255,255,.10),transparent 70%),
+  radial-gradient(40vw 30vw at 88% 42%,rgba(214,236,255,.07),transparent 70%),
+  radial-gradient(50vw 36vw at 30% 96%,rgba(255,255,255,.05),transparent 70%),
+  linear-gradient(180deg,#111317 0%,#090a0c 50%,#060708 100%);
+  background-attachment:fixed;color:var(--ink)}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.045) 40%,rgba(255,255,255,.08) 100%);border:0;
+  backdrop-filter:blur(34px) saturate(170%);-webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 50px rgba(255,255,255,.035),0 40px 80px -40px rgba(0,0,0,.85)}
+.glass::before{padding:1px;opacity:1;background:var(--edge)}
+button{color:var(--ink);border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -14px rgba(0,0,0,.7);transition:background .15s,transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+button:hover{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08))}
+button:active{transform:scale(.97)}
+button.go,a.btn.go{background:linear-gradient(180deg,#ffffff 0%,#f1f6fa 55%,#dfe8ef 100%);color:#07080a;border:0;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.08),0 0 0 1px rgba(255,255,255,.3),0 14px 34px -12px rgba(214,236,255,.55)}
+button.go:hover,a.btn.go:hover{background:#ffffff;box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(214,236,255,.18),0 16px 38px -12px rgba(214,236,255,.7)}
+a.btn{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.18)}
+nav .logo,#score,.plan.pro .price,.big,.statstrip b,#rkbig .bdg em,#dfrank .bdg em,#dfval{background:var(--crystal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 h1{background:linear-gradient(180deg,#ffffff 30%,#c8d3dd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+nav a[aria-current=page]{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.statstrip,.skills,.skills div,.study{border-color:rgba(255,255,255,.1)!important}
+.lr.top{background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.03))}
+.rr i{background:rgba(0,0,0,.4)}.rr i u{background:linear-gradient(90deg,rgba(255,255,255,.35),#fff)}
+.plan li::before{border-left-color:var(--ice);border-bottom-color:var(--ice)}
+.plan.pro{background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 55%,rgba(255,255,255,.1))}
+.plan .tagl{background:linear-gradient(180deg,#fff,#dfe8ef);color:#07080a}
+.acct input{background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.18)}
+#dftop li{background:rgba(255,255,255,.06)}
+/* drill screen: a pane of black glass with a prismatic rim */
+.stage.glass{background:#050607}
+.stage.glass::before{padding:2px;background:var(--edge)}
+#ov{background:linear-gradient(90deg,rgba(5,6,7,.86),rgba(5,6,7,.35) 70%,transparent)}
+#ov .big{color:transparent}
+.shot{padding:8px}
+
+/* ---- Chrome and black: headings and numbers in polished chrome, everything else black. ---- */
+:root{--chrome:linear-gradient(180deg,#ffffff 0%,#f1f3f5 25%,#cdd2d8 55%,#a9b0b8 80%,#dfe3e7 100%);
+  --edge:linear-gradient(135deg,#ffffff 0%,#7c838c 18%,#f1f3f5 36%,#4d535a 56%,#e3e6ea 76%,#80868e 100%);--ok:#e9edf1}
+html{background:#0b0c10}
+body{background:
+  radial-gradient(60vw 32vw at 50% -8%,rgba(255,255,255,.09),transparent 70%) no-repeat,
+  linear-gradient(180deg,#0b0b0c 0%,#030303 55%,#000 100%);background-attachment:fixed}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.02) 45%,rgba(255,255,255,.05) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 40px 80px -40px rgba(0,0,0,.95)}
+.glass::before{background:var(--edge);opacity:.85}
+h1,h2,h3,.big,nav .logo,.skills b,.drl b,.study h3,.pos h3,.lr .s,.plan h2,.plan .price,.plan.pro .price,.statstrip b,#rkbig .bdg em,#dfrank .bdg em,#dfval,#ov h2,.hero2 h1,.acct .me{
+  background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h3,.skills b,.drl b,.study h3,.pos h3,.lr .s,.plan h2,.acct .me{background:linear-gradient(180deg,#ffffff 0%,#e6e9ed 45%,#a3aab3 70%,#eef0f3 100%);-webkit-background-clip:text;background-clip:text}
+nav a[aria-current=page]{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+button.go,a.btn.go,.plan .tagl{background:linear-gradient(180deg,#ffffff 0%,#eef1f4 35%,#d3d8dd 70%,#c2c8ce 100%);color:#050505;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.25),0 14px 30px -14px rgba(255,255,255,.45)}
+button.go:hover,a.btn.go:hover{background:linear-gradient(180deg,#ffffff 0%,#f5f7f9 40%,#dde1e5 100%)}
+.stage.glass{background:#0b0c10}
+.big,#dfval,.qb em,.lr .s,.nums b,#hud,#rrtxt,.qstep,#dftop .v{font-variant-numeric:tabular-nums}
+.rr i u{background:var(--chrome)}
+
+/* ---- Clear glass: more see-through panels, with soft studio light behind them to show it ---- */
+body{background:
+  linear-gradient(115deg,transparent 30%,rgba(255,255,255,.045) 42%,transparent 52%) fixed,
+  linear-gradient(115deg,transparent 58%,rgba(255,255,255,.03) 66%,transparent 72%) fixed,
+  radial-gradient(38vw 22vw at 82% 18%,rgba(255,255,255,.07),transparent 70%) fixed,
+  radial-gradient(34vw 20vw at 12% 78%,rgba(255,255,255,.05),transparent 70%) fixed,
+  radial-gradient(60vw 32vw at 50% -8%,rgba(255,255,255,.09),transparent 70%) fixed no-repeat,
+  linear-gradient(180deg,#121318 0%,#0d0e12 55%,#0b0c10 100%) fixed}
+.glass{background:linear-gradient(165deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.012) 38%,rgba(255,255,255,.01) 70%,rgba(255,255,255,.04) 100%);
+  backdrop-filter:blur(10px) saturate(130%) brightness(1.12);-webkit-backdrop-filter:blur(10px) saturate(130%) brightness(1.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.08),0 30px 60px -36px rgba(0,0,0,.9)}
+.glass::before{opacity:.6}
+.glass:not(.stage)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 22%,transparent 23%,transparent 100%)}
+nav .in.glass{background:rgba(255,255,255,.035)}
+button{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));border-color:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* ---- Prism accents (from the first prototype): cyan and violet light on active states, mono numbers ---- */
+:root{--cyan:#5EEBFF;--violet:#A78BFA;--spec:linear-gradient(90deg,#A78BFA,#5EEBFF 55%,#ffffff);--mono:"JetBrains Mono",ui-monospace,monospace}
+nav .logo{display:flex;align-items:center;gap:10px}nav .logo .pmark{flex:none}@media(max-width:640px){nav .logo{display:none}}
+nav a[aria-current=page]{position:relative}
+nav a[aria-current=page]::after{content:"";position:absolute;left:18px;right:18px;bottom:5px;height:1.5px;border-radius:2px;background:var(--spec);opacity:.9}
+.beamwrap{padding:8px;border-radius:30px}
+#beam{display:block;width:100%;aspect-ratio:16/11;border-radius:24px}
+.qprog u,.qb i u,.rr i u{background:var(--spec)}
+.qb.top i{box-shadow:0 0 0 1px rgba(94,235,255,.45),0 0 18px -4px rgba(94,235,255,.5)}
+.qb em,.lr .s,.nums b,#hud,#hud b,.qstep,#dftop .v,.qopts button small,#streak,#hz{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos,.study,.qopts button,.drl li{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .2s}
+.pos:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(94,235,255,.18),0 40px 70px -40px rgba(0,0,0,.9)}
+.qopts button:hover{transform:translateX(4px);border-color:rgba(94,235,255,.45)}
+button.go:hover,a.btn.go:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(94,235,255,.16),0 16px 36px -14px rgba(167,139,250,.55)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:3px}
+.drl{border-top:0;position:relative}.drl::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.55),rgba(94,235,255,.55) 50%,rgba(255,255,255,.1))}
+.drl li:hover{transform:translateY(-2px)}
+.pos .up{color:var(--cyan)}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),cx=cv.getContext('2d');
+const C={acc:'#ffffff',ice:'#d9dde2',cob:'#8a8f96',ink:'#f5f5f2',dim:'rgba(179,180,176,.55)',ok:'#5EEBFF'};
+let W=0,H=0,dpr=1,hz=60,fms=1000/60,busy=false,stop=false,skip=false;
+function fit(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(()=>{fit();if(!busy)idle()});ro.observe(cv);
+
+const KEY='prism-v1';
+let S={best:{},days:[],runs:0,daily:{},spots:{h:[0,0,0,0,0,0,0,0],t:[0,0,0,0,0,0,0,0]},hist:[],clar:[],quiz:null,dly:{}};
+function load(d){if(d&&typeof d==='object'&&d.best)S={best:d.best||{},days:d.days||[],runs:d.runs||0,daily:d.daily||{},spots:d.spots&&Array.isArray(d.spots.h)?d.spots:{h:[0,0,0,0,0,0,0,0],t:[0,0,0,0,0,0,0,0]},hist:Array.isArray(d.hist)?d.hist:[],clar:Array.isArray(d.clar)?d.clar:[],quiz:d.quiz&&typeof d.quiz==='object'&&d.quiz.sc?d.quiz:null,dly:d.dly&&typeof d.dly==='object'?d.dly:{}}}
+try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>S);
+
+const cl=x=>Math.round(Math.max(0,Math.min(1,x))*250);
+let RNG=Math.random; // swapped for a seeded generator during the Daily Flash so everyone gets the same run
+const rnd=n=>Math.floor(RNG()*n);
+function seeded(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353);return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const DR={
+  flash:{name:'Flash Scan',trains:'Seeing more in less time',low:true,fmt:v=>Math.round(v)+' ms',score:v=>cl((520-v)/500)},
+  spot:{name:'Spot It',trains:'Visual search speed',low:true,fmt:v=>Math.round(v)+' ms/item',score:v=>cl((160-v)/135)},
+  sharp:{name:'Sharp Eye',trains:'Faint, low-contrast detail',low:true,fmt:v=>v.toFixed(1)+'%',score:v=>cl((40-v)/38)},
+  lock:{name:'Lock On',trains:'Tracking several targets',low:false,fmt:v=>'Lv '+(v*10).toFixed(1),score:v=>cl((v-.2)/1.3)}
+};
+const ORDER=['flash','spot','sharp','lock'];
+// Rank ladder: 8 tiers with divisions 1-3, then Prism at the top. Points are out of 1,000.
+const TIERS=[['Copper',1],['Bronze',100],['Silver',230],['Gold',370],['Platinum',500],['Emerald',620],['Diamond',730],['Champion',830]];
+const TCOL={Copper:'#c47a4c',Bronze:'#b98d5e',Silver:'#cfd4da',Gold:'#e3c46b',Platinum:'#a3e3da',Emerald:'#62d39b',Diamond:'#a6c8ff',Champion:'#e7a3ff',Prism:'#ffffff',Unranked:'#6b7179'};
+const RANKS=[[930,'Prism']];
+for(let i=TIERS.length-1;i>=0;i--){const[n,lo]=TIERS[i],hi=i<TIERS.length-1?TIERS[i+1][1]:930,st=(hi-lo)/3;for(let d=3;d>=1;d--)RANKS.push([Math.round(lo+st*(d-1)),n+' '+d])}
+RANKS.push([0,'Unranked']);
+// A small faceted emblem per tier. Names come from the list above, so this HTML is safe.
+function badge(name,big){const base=name.split(' ')[0],c=TCOL[base]||'#888',k=Math.max(0,TIERS.findIndex(t=>t[0]===base))+(base==='Prism'?9:1),sz=big===true?30:(big||18),pts=base==='Unranked'?0:Math.min(8,3+Math.floor(k/2));
+  const poly=pts?[...Array(pts)].map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/pts;return(12+Math.cos(a)*10).toFixed(1)+','+(12+Math.sin(a)*10).toFixed(1)}).join(' '):'';
+  const fill=base==='Prism'?'url(#pg)':c;
+  return `<span class="bdg"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true">${base==='Prism'?'<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0e0"/><stop offset=".5" stop-color="#b9a8ff"/><stop offset="1" stop-color="#ff9ee6"/></linearGradient></defs>':''}${pts?`<polygon points="${poly}" fill="${fill}" stroke="rgba(255,255,255,.7)" stroke-width="1"/><path d="M12 2 L12 22 M3.3 7 L20.7 17" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>`:'<circle cx="12" cy="12" r="9" fill="none" stroke="#6b7179" stroke-width="2"/>'}</svg><em>${name}</em></span>`}
+
+function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function streak(){const set=new Set(S.days);let d=new Date(),n=0;if(!set.has(dayKey(d)))d.setDate(d.getDate()-1);while(set.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function total(){return ORDER.reduce((a,k)=>a+(S.best[k]!=null?DR[k].score(S.best[k]):0),0)}
+const HOW={
+  flash:'A shape flashes in the center and an enemy flashes at the edge, then static covers them. Name the shape, then tap where the enemy was. The flash gets shorter as you improve.',
+  spot:'One T hides among rotated Ls. Tap it as fast as you can. More decoys appear as you get faster.',
+  sharp:'A faint striped spot appears somewhere in the static. Find and tap it before it vanishes. It gets fainter as you improve.',
+  lock:'Four of eight balls light up white, then they all start moving. When they stop, tap the four you tracked. They speed up as you improve.'};
+const ART={
+  flash:'<circle cx="150" cy="65" r="44" fill="none" stroke="rgba(225,229,234,.35)" stroke-width="2"/><path d="M150 52l12 20h-24z" fill="#f5f5f2"/><circle cx="194" cy="50" r="7" fill="#ffffff"/><path d="M184 68a10 8 0 0 1 20 0z" fill="#ffffff"/>',
+  spot:'<g stroke="rgba(245,245,242,.6)" stroke-width="4" fill="none"><path d="M80 40v20h16M130 85h-20v-16M200 40h-20v16M240 80v20h-16"/></g><path d="M150 40h20M160 40v22" stroke="#ffffff" stroke-width="4"/>',
+  sharp:'<defs><radialGradient id="gg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="st" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="4" height="8" fill="rgba(255,255,255,.5)"/></pattern></defs><circle cx="190" cy="62" r="26" fill="url(#st)" opacity=".7"/><circle cx="190" cy="62" r="28" fill="url(#gg)"/>',
+  lock:'<g fill="rgba(245,245,242,.8)"><circle cx="70" cy="40" r="9"/><circle cx="240" cy="95" r="9"/><circle cx="120" cy="100" r="9"/><circle cx="210" cy="35" r="9"/></g><g fill="#ffffff"><circle cx="100" cy="65" r="9"/><circle cx="160" cy="45" r="9"/><circle cx="180" cy="90" r="9"/><circle cx="260" cy="55" r="9"/></g>'};
+function render(){
+  const t=total(),ri=RANKS.findIndex(r=>t>=r[0]),rk=RANKS[ri][1];$('#rkbig').innerHTML=badge(rk,76);
+  // progress inside the current division, shown as rank rating (RR) out of 100
+  if(t===0){$('#rrbar').style.width='0%';$('#rrtxt').textContent='Play any drill to get ranked.'}
+  else if(ri===0){$('#rrbar').style.width='100%';$('#rrtxt').textContent='Top rank reached.'}
+  else{const lo=RANKS[ri][0],hi=RANKS[ri-1][0],rr=Math.min(99,Math.floor((t-lo)/(hi-lo)*100));$('#rrbar').style.width=rr+'%';$('#rrtxt').textContent=`${rr} / 100 RR to ${RANKS[ri-1][1]}`}$('#streak').textContent=streak();
+  $('#streak').textContent=streak();
+  const card=k=>{const d=DR[k],b=S.best[k],runs=S.hist.filter(h=>h.k===k).slice(-20).map(h=>h.v);
+    // trend line: up means better, like a price chart
+    let line='',chg='';
+    if(runs.length>1){const lo=Math.min(...runs),hi=Math.max(...runs),sp=hi-lo||1;line=runs.map((x,i)=>{const n=(x-lo)/sp,y=d.low?6+n*52:58-n*52;return `${(i/(runs.length-1)*300).toFixed(1)},${y.toFixed(1)}`}).join(' ');
+      const f=runs[0],l=runs[runs.length-1],pct=Math.round((d.low?(f-l)/f:(l-f)/f)*100);chg=`<span class="${pct>=0?'up':''}">${pct>=0?'+':''}${pct}% since first run</span>`}
+    return `<article class="pos glass"><h3>${SK[k][0]}</h3><span class="rkb">${badge(b!=null?rankOf(d.score(b)*4):'Unranked',22)}</span><span class="sk">${d.name}</span>
+      <svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">${line?`<polyline points="${line}" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:'<line x1="0" y1="32" x2="300" y2="32" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>'}</svg>
+      <div class="nums"><span>Best <b>${b!=null?d.fmt(b):'–'}</b></span>${chg||'<span>Play twice to see your trend</span>'}</div>
+      <div class="ft"><p>${d.trains}.</p><button class="go drill" data-k="${k}">Play</button></div></article>`};
+  $('#exgrid').innerHTML=ORDER.map(card).join('');$('#exgrid2').innerHTML=EXTRA.map(card).join('');
+  const cl=S.clar.filter(c=>typeof c.b==='number'&&typeof c.a==='number'),lc=cl[cl.length-1];
+  $('#clar').textContent=lc?`Clarity check: ${lc.b} → ${lc.a} last time · ${(()=>{const m=cl.reduce((s,c)=>s+c.a-c.b,0)/cl.length;return(m>0?'+':'')+m.toFixed(1)})()} on average over ${cl.length} warm-up${cl.length>1?'s':''}`:'Finish a full warm-up to log your first clarity check.';
+  renderExtras();
+}
+let back='home';
+function show(v){if(!['home','exercises','daily','leaderboard','pricing','play','quiz'].includes(v))v='home';if(v==='quiz')quizRender();document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v!=='play')back=v;window.scrollTo(0,0);if(v==='play'){fit();if(!busy){idleOverlay();idle()}}}
+window.addEventListener('hashchange',()=>{if(busy&&location.hash!=='#play'){quit()}show(location.hash.slice(1))});
+/* frame engine */
+function frames(n,draw){return new Promise(res=>{let k=0,t0=0;function f(){if(stop){res(null);return}if(!k)t0=performance.now();draw();k++;if(k>=n)res(t0);else requestAnimationFrame(f)}requestAnimationFrame(f)})}
+function measure(){return new Promise(res=>{const t=[];let last=0;function f(ts){if(last)t.push(ts-last);last=ts;if(t.length<45)requestAnimationFrame(f);else{t.sort((a,b)=>a-b);fms=t[22];hz=Math.round(1000/fms);$('#hz').textContent=hz;res()}}requestAnimationFrame(f)})}
+let clickRes=null,chooseRes=null;
+cv.addEventListener('pointerdown',e=>{if(!clickRes)return;const r=cv.getBoundingClientRect(),f=clickRes;clickRes=null;f({x:e.clientX-r.left,y:e.clientY-r.top,t:e.timeStamp})});
+function waitClick(ms){return new Promise(res=>{let to=0;clickRes=v=>{clearTimeout(to);res(v)};if(ms)to=setTimeout(()=>{if(clickRes){clickRes=null;res({timeout:true})}},ms)})}
+function choose(labels){return new Promise(res=>{$('#ans').classList.toggle('scale',labels.length>4);$('#ans').innerHTML=labels.map((l,i)=>`<button data-i="${i}" class="${i===labels.length-1&&labels.length===1?'go':''}">${l}</button>`).join('');chooseRes=i=>{$('#ans').innerHTML='';chooseRes=null;res(i)}})}
+$('#ans').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&chooseRes)chooseRes(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(busy&&gTaps&&(e.key===' '||e.code==='Space')){e.preventDefault();gTaps.push(performance.now());return}if(chooseRes&&$('#ans').dataset.dir){const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(m!=null){e.preventDefault();chooseRes(m);return}}if(e.key==='Escape'&&busy)quit();if(chooseRes&&/^[1-4]$/.test(e.key)){const b=$('#ans').children[+e.key-1];if(b)chooseRes(+e.key-1)}});
+function quit(){stop=true;if(clickRes){const f=clickRes;clickRes=null;f(null)}if(chooseRes)chooseRes(null)}
+const sleep=ms=>frames(Math.max(1,Math.round(ms/fms)),()=>{});
+function hud(l,r){$('#hl').innerHTML=l;$('#hr').innerHTML=r}
+function msg(t){$('#msg').textContent=t}
+
+/* staircase: need correct in a row to get harder; any miss gets easier */
+function stair(v,harder,easier,need){return{v,s:0,dir:0,rev:[],hit(){if(++this.s>=(this.rev.length?need:1)){this.s=0;this.mv(-1,harder)}},miss(){this.s=0;this.mv(1,easier)},mv(d,fn){if(this.dir&&d!==this.dir)this.rev.push(this.v);this.dir=d;this.v=fn(this.v)},est(){const r=this.rev.slice(-6);return r.length>=2?r.reduce((a,b)=>a+b)/r.length:this.v}}}
+
+/* drawing */
+const clear=()=>cx.clearRect(0,0,W,H);
+function ring(x,y,r,col,w){cx.beginPath();cx.arc(x,y,r,0,7);cx.strokeStyle=col;cx.lineWidth=w||2;cx.stroke()}
+function dot(x,y,r,col){cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=col;cx.fill()}
+function cross(){const x=W/2,y=H/2;cx.strokeStyle=C.ink;cx.lineWidth=2;cx.beginPath();cx.moveTo(x-10,y);cx.lineTo(x+10,y);cx.moveTo(x,y-10);cx.lineTo(x,y+10);cx.stroke()}
+const SHAPES=['Triangle','Diamond','Circle','Square','Hexagon','Star'];
+function shape(x,y,r,kind,col){cx.fillStyle=col;cx.beginPath();
+  if(kind===2)cx.arc(x,y,r*.85,0,7);else if(kind===3)cx.rect(x-r*.75,y-r*.75,r*1.5,r*1.5);
+  else{const n=kind===0?3:kind===1?4:kind===4?6:10;for(let q=0;q<n;q++){const a=-Math.PI/2+q*2*Math.PI/n,rr=kind===5&&q%2?r*.45:r;q?cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):cx.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}}
+  cx.closePath();cx.fill()}
+function enemy(x,y,s){dot(x,y-s*.55,s*.42,C.acc);cx.beginPath();cx.ellipse(x,y+s*.45,s*.75,s*.55,0,Math.PI,0);cx.fillStyle=C.acc;cx.fill()}
+const noiseC=document.createElement('canvas');noiseC.width=noiseC.height=256;
+{const g=noiseC.getContext('2d'),im=g.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=v*.9;im.data[i+1]=v*.92;im.data[i+2]=v*.96;im.data[i+3]=255}g.putImageData(im,0,0)}
+function noise(){cx.imageSmoothingEnabled=false;const s=Math.max(W,H)/90;cx.save();cx.scale(s,s);cx.drawImage(noiseC,-rnd(150),-rnd(150));cx.restore()}
+function idle(){clear();const x=W*.68,y=H/2,R=Math.min(W,H);for(let i=1;i<=5;i++)ring(x,y,R*.09*i,`rgba(225,229,234,${.34-i*.05})`,1.5);cx.save();cx.translate(x-W/2,y-H/2);cross();cx.restore();
+  [[.28,-.6],[2.2,.85],[4.1,.5]].forEach(([a,m],i)=>{const px=x+Math.cos(a)*R*.38*m*1.4,py=y+Math.sin(a)*R*.38*m;i?shape(px,py,10,i%2,'rgba(245,245,242,.35)'):enemy(px,py,22)})}
+
+/* ---- Flash Scan ---- */
+async function runFlash(){
+  const N=12,st=stair(Math.round(400/fms),v=>Math.max(1,Math.floor(v*.8)),v=>Math.min(Math.round(600/fms),Math.ceil(v*1.25)+1),2);
+  for(let i=0;i<N;i++){
+    const pair=[rnd(6)];do{pair[1]=rnd(6)}while(pair[1]===pair[0]);
+    const R=Math.min(W,H)*.38,cxm=W/2,cym=H/2,cen=pair[rnd(2)],pos=rnd(8),nd=i<6?0:i<14?7:12;
+    const slots=[...Array(8)].map((_,k)=>[cxm+Math.cos(k*Math.PI/4)*R,cym+Math.sin(k*Math.PI/4)*R]);
+    const ds=[...Array(nd)].map(()=>{let a,r;do{a=RNG()*Math.PI*2;r=R*(.35+RNG()*.7)}while(Math.hypot(Math.cos(a)*r+cxm-slots[pos][0],Math.sin(a)*r+cym-slots[pos][1])<50);return[cxm+Math.cos(a)*r,cym+Math.sin(a)*r,pair[rnd(2)]]});
+    hud(`<b>Flash Scan</b> · ${i+1}/${N}`,`Flash <b>${Math.round(st.v*fms)} ms</b> (${st.v}f)`);msg('Eyes on the center');
+    if(await frames(Math.round(500/fms),()=>{clear();cross()})===null)return null;
+    msg('');
+    if(await frames(st.v,()=>{clear();shape(cxm,cym,16,cen,C.ink);ds.forEach(d=>shape(d[0],d[1],11,d[2],'rgba(245,245,242,.55)'));enemy(slots[pos][0],slots[pos][1],20)})===null)return null;
+    if(await frames(Math.round(160/fms),noise)===null)return null;
+    clear();msg('What was in the center?');
+    const a=await choose(pair.map(k=>SHAPES[k]));if(a===null||stop)return null;
+    clear();slots.forEach(s=>ring(s[0],s[1],24,C.ice,2));msg('Where was the enemy? Tap the ring.');
+    const c=await waitClick();if(!c||stop)return null;
+    let best=0;slots.forEach((s,k)=>{if(Math.hypot(s[0]-c.x,s[1]-c.y)<Math.hypot(slots[best][0]-c.x,slots[best][1]-c.y))best=k});
+    const ok=pair[a]===cen&&best===pos;S.spots.t[pos]++;if(best===pos)S.spots.h[pos]++;ok?st.hit():st.miss();
+    clear();slots.forEach((s,k)=>ring(s[0],s[1],24,k===pos?C.ok:k===best?C.acc:'rgba(225,229,234,.25)',k===pos||k===best?4:2));msg(ok?'Hit':pair[a]!==cen?'Missed the center':'Wrong spot');
+    if(await sleep(450)===null)return null;
+  }
+  return st.est()*fms;
+}
+
+/* ---- Spot It: find the T among Ls ---- */
+function glyph(x,y,s,isT,rot,col){cx.save();cx.translate(x,y);cx.rotate(rot*Math.PI/2);cx.strokeStyle=col;cx.lineWidth=Math.max(3,s*.22);cx.lineCap='square';cx.beginPath();if(isT){cx.moveTo(-s/2,-s/2);cx.lineTo(s/2,-s/2);cx.moveTo(0,-s/2);cx.lineTo(0,s/2)}else{cx.moveTo(-s/2,-s/2);cx.lineTo(-s/2,s/2);cx.lineTo(s/2,s/2)}cx.stroke();cx.restore()}
+async function runSpot(){
+  const N=12,st=stair(10,v=>Math.min(64,v+4),v=>Math.max(6,v-4),1),per=[];
+  for(let i=0;i<N;i++){
+    const n=st.v,cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols),cw=(W-40)/cols,ch=(H-90)/rows,s=Math.max(14,Math.min(34,Math.min(cw,ch)*.45));
+    const cells=[...Array(cols*rows).keys()].sort(()=>Math.random()-.5).slice(0,n);
+    const it=cells.map((c,k)=>({x:20+(c%cols+.5)*cw+(Math.random()-.5)*cw*.3,y:70+(Math.floor(c/cols)+.5)*ch+(Math.random()-.5)*ch*.3,t:k===0,r:rnd(4)}));
+    hud(`<b>Spot It</b> · ${i+1}/${N}`,`<b>${n}</b> items`);msg('Get ready');
+    if(await frames(Math.round(600/fms),()=>{clear();cross()})===null)return null;
+    msg('Tap the T');
+    const t0=await frames(1,()=>{clear();it.forEach(o=>glyph(o.x,o.y,s,o.t,o.r,C.ink))});if(t0===null)return null;
+    const c=await waitClick(8000);if(!c||stop)return null;
+    const tg=it[0];let ok=false,rt=0;
+    if(!c.timeout){ok=Math.hypot(tg.x-c.x,tg.y-c.y)<s*1.2;rt=c.t-t0}
+    if(ok){st.hit();per.push(rt/n)}else st.miss();
+    clear();it.forEach(o=>glyph(o.x,o.y,s,o.t,o.r,o.t?C.ok:'rgba(245,245,242,.25)'));ring(tg.x,tg.y,s*1.1,ok?C.ok:C.acc,3);msg(ok?Math.round(rt)+' ms':c.timeout?'Too slow':'Not the T');
+    if(await sleep(500)===null)return null;
+  }
+  if(!per.length)return 160;per.sort((a,b)=>a-b);return per[Math.floor(per.length/2)];
+}
+
+/* ---- Sharp Eye: faint striped target in noise ---- */
+const off=document.createElement('canvas');
+function gaborField(con,tx,ty){const w=200,h=Math.max(80,Math.round(200*H/W));off.width=w;off.height=h;const g=off.getContext('2d'),im=g.createImageData(w,h),th=Math.random()*Math.PI,f=.55,sg=5.5,ct=Math.cos(th),sn=Math.sin(th);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=x-tx*w,dy=y-ty*h,e=Math.exp(-(dx*dx+dy*dy)/(2*sg*sg));const v=Math.max(0,Math.min(255,118+(Math.random()-.5)*70+con/100*127*e*Math.cos(f*(dx*ct+dy*sn))));const i=(y*w+x)*4;im.data[i]=v*.9;im.data[i+1]=v*.92;im.data[i+2]=v*.96;im.data[i+3]=255}g.putImageData(im,0,0)}
+async function runSharp(){
+  const N=12,st=stair(30,v=>Math.max(.5,v*.8),v=>Math.min(60,v*1.25),2);
+  for(let i=0;i<N;i++){
+    const tx=.15+Math.random()*.7,ty=.2+Math.random()*.65;gaborField(st.v,tx,ty);
+    hud(`<b>Sharp Eye</b> · ${i+1}/${N}`,`Contrast <b>${st.v.toFixed(1)}%</b>`);msg('Get ready');
+    if(await frames(Math.round(500/fms),()=>{clear();cross()})===null)return null;
+    msg('Tap the striped spot');
+    if(await frames(1,()=>{cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,W,H)})===null)return null;
+    const c=await waitClick(2500);if(!c||stop)return null;
+    const px=tx*W,py=ty*H,rad=5.5*W/200*2.6,ok=!c.timeout&&Math.hypot(px-c.x,py-c.y)<rad;ok?st.hit():st.miss();
+    ring(px,py,rad,ok?C.ok:C.acc,3);msg(ok?'Found it':c.timeout?'Missed it':'Not there');
+    if(await sleep(500)===null)return null;
+  }
+  return st.est();
+}
+
+/* ---- Lock On: multiple-object tracking ---- */
+async function runLock(){
+  const N=12,st=stair(.3,v=>Math.min(2,v*1.15),v=>Math.max(.12,v/1.15),1);
+  for(let i=0;i<N;i++){
+    const m=Math.min(W,H),r=Math.max(13,m*.03),sp=st.v*m;
+    const b=[...Array(8)].map((_,k)=>{const a=Math.random()*Math.PI*2;return{x:r+Math.random()*(W-2*r),y:r+40+Math.random()*(H-2*r-40),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:k<4,sel:false}});
+    const drawB=(hi)=>{clear();b.forEach(o=>{dot(o.x,o.y,r,hi&&o.t?C.acc:o.sel?C.ice:'#8d939b');if(hi&&o.t)ring(o.x,o.y,r+6,'rgba(255,255,255,.5)',2);if(o.sel)ring(o.x,o.y,r+5,C.ice,3)})};
+    hud(`<b>Lock On</b> · ${i+1}/${N}`,`Speed <b>Lv ${(st.v*10).toFixed(1)}</b>`);msg('Remember the white four');
+    if(await frames(Math.round(1600/fms),()=>drawB(true))===null)return null;
+    msg('');const dt=fms/1000;
+    if(await frames(Math.round(5000/fms),()=>{b.forEach(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt;if(o.x<r||o.x>W-r){o.vx*=-1;o.x=Math.max(r,Math.min(W-r,o.x))}if(o.y<r+40||o.y>H-r){o.vy*=-1;o.y=Math.max(r+40,Math.min(H-r,o.y))}});drawB(false)})===null)return null;
+    msg('Tap the four you tracked');let n=0;
+    while(n<4){const c=await waitClick();if(!c||stop)return null;let k=-1,dm=1e9;b.forEach((o,j)=>{const d=Math.hypot(o.x-c.x,o.y-c.y);if(d<dm){dm=d;k=j}});if(dm<r*2.2){b[k].sel=!b[k].sel;n=b.filter(o=>o.sel).length;drawB(false)}}
+    const hits=b.filter(o=>o.sel&&o.t).length,ok=hits===4;ok?st.hit():st.miss();
+    clear();b.forEach(o=>{dot(o.x,o.y,r,o.t?C.acc:'rgba(141,147,155,.35)');if(o.sel)ring(o.x,o.y,r+5,o.t?C.ok:C.ice,3)});msg(ok?'All four locked':hits+' of 4');
+    if(await sleep(700)===null)return null;
+  }
+  return st.est();
+}
+const RUN={flash:runFlash,spot:runSpot,sharp:runSharp,lock:runLock,snap:runSnap,glide:runGlide,rest:runRest,reflex:runReflex,count:runCount,odd:runOdd,peek:runPeek};
+
+/* ---- soft sound cues (Web Audio), with a mute toggle in the nav ---- */
+let ac=null,muted=false;try{muted=localStorage.getItem('prism-sound')==='off'}catch(e){}
+function pip(f,dur,vol,when){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+(when||0),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+function syncSnd(){const b=$('#snd');b.textContent=muted?'Sound off':'Sound on';b.setAttribute('aria-pressed',String(!muted))}syncSnd();
+$('#snd').addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('prism-sound',muted?'off':'on')}catch(e){}syncSnd();pip(880,.15,.05)});
+
+/* ---- Focus drills: Snap (saccades), Glide (smooth pursuit), Eye break ---- */
+const EXTRA=['snap','glide','reflex','count','odd','peek'];
+DR.snap={name:'Snap',trains:'Jumping your eyes to a target and reading it fast',low:true,fmt:v=>Math.round(v)+' ms',score:v=>cl((520-v)/470)};
+DR.glide={name:'Glide',trains:'Keeping a fast-moving target sharp as you follow it',low:false,fmt:v=>'Lv '+(v*10).toFixed(1),score:v=>cl((v-.15)/1.1)};
+DR.rest={name:'Eye break',trains:'Blinks, a long look into the distance and near-far focus switches',rest:true,low:true,fmt:v=>'',score:()=>0};
+HOW.snap='Keep your eyes on the cross. A small ring with a gap flashes somewhere on screen. Snap your eyes to it and say which way the gap points. The flash gets shorter as you improve.';
+HOW.glide='Follow the moving dot with your eyes. It shows a letter that keeps changing. Tap, click or press Space every time it shows X. It speeds up as you improve.';
+HOW.rest='No score. Follow the prompts: slow blinks, a long look far away, then switching focus between near and far.';
+function landolt(x,y,r,gap,col){const a=[-Math.PI/2,0,Math.PI/2,Math.PI][gap];cx.beginPath();cx.arc(x,y,r,a+.5,a-.5+Math.PI*2);cx.strokeStyle=col;cx.lineWidth=Math.max(2.5,r*.36);cx.lineCap='butt';cx.stroke()}
+async function runSnap(){
+  const N=12,st=stair(Math.round(320/fms),v=>Math.max(1,Math.floor(v*.8)),v=>Math.min(Math.round(600/fms),Math.ceil(v*1.25)+1),2);
+  for(let i=0;i<N;i++){
+    const m=Math.min(W,H),a=RNG()*Math.PI*2,d=m*(.3+RNG()*.14),x=W/2+Math.cos(a)*d*(W/m*.8),y=H/2+Math.sin(a)*d,gap=rnd(4),r=Math.max(7,m*.014);
+    hud(`<b>Snap</b> · ${i+1}/${N}`,`Flash <b>${Math.round(st.v*fms)} ms</b> (${st.v}f)`);msg('Eyes on the cross');
+    if(await frames(Math.round((450+RNG()*400)/fms),()=>{clear();cross()})===null)return null;msg('');
+    if(await frames(st.v,()=>{clear();cross();landolt(x,y,r,gap,C.ink)})===null)return null;
+    if(await frames(Math.round(140/fms),noise)===null)return null;
+    clear();msg('Which way did the gap point? (arrow keys work)');$('#ans').dataset.dir='1';
+    const c=await choose(['Up','Right','Down','Left']);delete $('#ans').dataset.dir;if(c===null||stop)return null;
+    const ok=c===gap;ok?st.hit():st.miss();clear();landolt(x,y,r*1.6,gap,ok?C.ok:C.acc);msg(ok?'Got it':'The gap pointed '+['up','right','down','left'][gap]);
+    if(await sleep(450)===null)return null;
+  }
+  return st.est()*fms;
+}
+let gTaps=null;
+cv.addEventListener('pointerdown',()=>{if(gTaps&&!clickRes)gTaps.push(performance.now())});
+async function runGlide(){
+  const N=8,st=stair(.3,v=>Math.min(1.6,v*1.15),v=>Math.max(.1,v/1.15),1),L='EFHKLNPTZ';
+  for(let i=0;i<N;i++){
+    const m=Math.min(W,H),sp=st.v*m,r=Math.max(15,m*.028),dur=6500,nf=Math.round(dur/fms),dt=fms/1000;
+    let x=W/2,y=H/2,th=RNG()*Math.PI*2,turn=0;
+    // letter schedule: changes every 0.5-0.9 s; three X's, never back to back
+    const seq=[];let t=0,last='';const xs=new Set();while(xs.size<3){xs.add(2+rnd(8))}
+    for(let k=0;t<dur;k++){const isX=xs.has(k)&&last!=='X',ch=isX?'X':L[rnd(L.length)];seq.push([t,ch]);last=ch;t+=500+RNG()*400}
+    const onsets=seq.filter(s=>s[1]==='X').map(s=>s[0]);
+    hud(`<b>Glide</b> · ${i+1}/${N}`,`Speed <b>Lv ${(st.v*10).toFixed(1)}</b>`);msg('Follow the dot. Tap on every X');
+    if(await frames(Math.round(900/fms),()=>{clear();dot(x,y,r,'#e9edf1')})===null)return null;msg('');
+    gTaps=[];let f=0,t0=0;
+    const res=await frames(nf,()=>{if(!f)t0=performance.now();const el=f*fms;f++;
+      turn+=(RNG()-.5)*.6;turn*=.96;th+=turn*dt*3;
+      const mg=r*3;if(x<mg||x>W-mg||y<mg+40||y>H-mg){const to=Math.atan2(H/2-y,W/2-x);let df=to-th;df=Math.atan2(Math.sin(df),Math.cos(df));th+=df*.12}
+      x+=Math.cos(th)*sp*dt;y+=Math.sin(th)*sp*dt;x=Math.max(r,Math.min(W-r,x));y=Math.max(r+40,Math.min(H-r,y));
+      let ch=seq[0][1];for(const s of seq){if(s[0]<=el)ch=s[1];else break}
+      clear();dot(x,y,r,'#e9edf1');cx.fillStyle='#0b0c10';cx.font=`700 ${Math.round(r*1.05)}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(ch,x,y+1)});
+    const taps=gTaps;gTaps=null;if(res===null||stop)return null;
+    const used=new Set();let hits=0;for(const o of onsets){const k=taps.findIndex((tp,j)=>!used.has(j)&&tp-t0>=o&&tp-t0<=o+900);if(k>=0){used.add(k);hits++}}
+    const falses=taps.length-used.size,ok=hits===onsets.length&&falses<=1;ok?st.hit():st.miss();
+    clear();msg(ok?`All ${hits} caught`:`${hits} of ${onsets.length} caught${falses>1?' · '+falses+' extra taps':''}`);
+    if(await sleep(700)===null)return null;
+  }
+  return st.est();
+}
+async function runRest(){
+  const R0=Math.min(W,H)*.12,ring=(rr,a)=>{clear();cx.beginPath();cx.arc(W/2,H/2,rr,0,7);cx.strokeStyle=`rgba(233,237,241,${a})`;cx.lineWidth=2;cx.stroke()};
+  hud('<b>Eye break</b>','');
+  for(let b=0;b<8;b++){msg(`Slow blink ${b+1} of 8: close your eyes fully, then open`);pip(660,.3,.04);
+    if(await frames(Math.round(2400/fms),(()=>{let k=0;return()=>{k++;const p=Math.sin(k*fms/2400*Math.PI);ring(R0*(.6+.4*p),.25+.5*p)}})())===null)return null}
+  pip(880,.3,.05);
+  for(let s=20;s>0;s--){msg(`Look at something at least 20 feet (6 m) away · ${s}s`);if(await frames(Math.round(1000/fms),()=>ring(R0*.35,.2))===null)return null}
+  pip(880,.3,.05);
+  for(let c=0;c<5;c++){
+    msg(`Near: hold up your thumb and focus on it (${c+1}/5)`);pip(520,.2,.04);if(await frames(Math.round(3000/fms),()=>ring(R0*.25,.5))===null)return null;
+    msg(`Far: now focus on something across the room (${c+1}/5)`);pip(780,.2,.04);if(await frames(Math.round(3000/fms),()=>ring(R0*1.1,.18))===null)return null}
+  msg('Done. Blink a few more times before you jump back in.');pip(990,.4,.05);pip(1480,.5,.04,.15);
+  if(await sleep(1200)===null)return null;return 0;
+}
+document.addEventListener('click',e=>{if(e.target.closest('#eyebrk')&&!busy)play(['rest'])});
+
+/* ---- Daily drills: a fixed run of 10 trials, the same for everyone on the day. Scored in points out of 1,000. ---- */
+const DAILY=['reflex','count','odd','peek'];
+function dailyKey(){const n=new Date(),i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return DAILY[i%DAILY.length]}
+const pts=v=>Math.round(v)+' pts';
+DR.reflex={name:'Reflex',trains:'Reacting the instant a target appears',low:false,fmt:pts,score:v=>cl(v/1000)};
+DR.count={name:'Count',trains:'Taking in a whole scene at a glance',low:false,fmt:pts,score:v=>cl(v/1000)};
+DR.odd={name:'Odd One',trains:'Spotting the one thing that looks slightly different',low:false,fmt:pts,score:v=>cl(v/1000)};
+DR.peek={name:'Peek',trains:'Catching a quick peek from any angle',low:false,fmt:pts,score:v=>cl(v/1000)};
+HOW.reflex='Watch the cross. A white dot appears somewhere after a random wait. Tap it as fast as you can. Tapping early scores zero for that round.';
+HOW.count='A group of dots flashes for a split second. Pick how many there were.';
+HOW.odd='A grid of lines appears. One is tilted a little differently. Tap it fast. The difference gets smaller each round.';
+HOW.peek='Keep your eyes on the cross. An enemy peeks from one of six doorways for a moment. Tap the doorway. Peeks get shorter each round.';
+async function runReflex(){let tot=0;
+  for(let i=0;i<10;i++){const wait=900+RNG()*2100,m=Math.min(W,H),a=RNG()*Math.PI*2,d=m*RNG()*.36,x=W/2+Math.cos(a)*d,y=H/2+Math.sin(a)*d,r=Math.max(16,m*.035);
+    hud(`<b>Reflex</b> · ${i+1}/10`,`<b>${Math.round(tot)}</b> pts`);msg('Wait for it…');clear();cross();
+    const early=await waitClick(wait);if(stop)return null;
+    if(early&&!early.timeout){msg('Too early. 0 points');await sleep(700);continue}
+    msg('');const t0=await frames(1,()=>{clear();cross();dot(x,y,r,C.acc)});if(t0===null)return null;
+    const c=await waitClick(1500);if(!c||stop)return null;
+    let p=0,txt='Too slow';if(!c.timeout){const rt=c.t-t0,ok=Math.hypot(c.x-x,c.y-y)<r*1.8;if(ok){p=Math.max(0,Math.min(100,Math.round((800-rt)/5)));txt=Math.round(rt)+' ms · +'+p}else txt='Missed the dot'}
+    tot+=p;clear();ring(x,y,r+6,p?C.ok:C.acc,3);msg(txt);if(await sleep(500)===null)return null}
+  return tot}
+async function runCount(){let tot=0;
+  for(let i=0;i<10;i++){const n=4+rnd(9),m=Math.min(W,H),ds=[];let g=0;
+    while(ds.length<n&&g++<500){const a=RNG()*Math.PI*2,d=m*RNG()*.38,x=W/2+Math.cos(a)*d*1.3,y=H/2+Math.sin(a)*d;if(ds.every(p=>Math.hypot(p[0]-x,p[1]-y)>m*.07))ds.push([x,y])}
+    const ms=Math.max(70,220-i*15);hud(`<b>Count</b> · ${i+1}/10`,`Flash <b>${ms} ms</b>`);msg('Get ready');
+    if(await frames(Math.round(600/fms),()=>{clear();cross()})===null)return null;msg('');
+    if(await frames(Math.max(1,Math.round(ms/fms)),()=>{clear();ds.forEach(p=>dot(p[0],p[1],Math.max(6,m*.013),C.ink))})===null)return null;
+    if(await frames(Math.round(150/fms),noise)===null)return null;clear();msg('How many dots?');
+    const off=rnd(4),opts=[0,1,2,3].map(k=>ds.length-off+k);const a=await choose(opts.map(String));if(a===null||stop)return null;
+    const ok=opts[a]===ds.length;if(ok)tot+=100;msg(ok?'Right · +100':`It was ${ds.length}`);if(await sleep(550)===null)return null}
+  return tot}
+async function runOdd(){let tot=0;
+  for(let i=0;i<10;i++){const cols=7,rows=4,cw=(W-60)/cols,ch=(H-110)/rows,base=RNG()*Math.PI,diff=(28-i*2.2)*Math.PI/180*(RNG()<.5?-1:1),t=rnd(cols*rows),L=Math.min(cw,ch)*.32;
+    const it=[...Array(cols*rows)].map((_,k)=>({x:30+(k%cols+.5)*cw,y:80+(Math.floor(k/cols)+.5)*ch,a:base+(k===t?diff:0)}));
+    hud(`<b>Odd One</b> · ${i+1}/10`,`Tilt <b>${Math.abs(Math.round(diff*180/Math.PI))}°</b>`);msg('Get ready');
+    if(await frames(Math.round(500/fms),()=>{clear();cross()})===null)return null;msg('Tap the odd one');
+    const draw=hi=>{clear();cx.lineCap='round';it.forEach((o,k)=>{cx.strokeStyle=hi&&k===t?C.ok:C.ink;cx.lineWidth=3;cx.beginPath();cx.moveTo(o.x-Math.cos(o.a)*L,o.y-Math.sin(o.a)*L);cx.lineTo(o.x+Math.cos(o.a)*L,o.y+Math.sin(o.a)*L);cx.stroke()})};
+    const t0=await frames(1,()=>draw(false));if(t0===null)return null;
+    const c=await waitClick(5000);if(!c||stop)return null;let p=0;
+    if(!c.timeout){const o=it[t],ok=Math.hypot(c.x-o.x,c.y-o.y)<Math.min(cw,ch)*.5;if(ok)p=Math.max(10,Math.round(100*(1-(c.t-t0)/5000)))}
+    tot+=p;draw(true);msg(p?'+'+p:c.timeout?'Out of time':'Not that one');if(await sleep(600)===null)return null}
+  return tot}
+async function runPeek(){let tot=0;
+  const doors=()=>{const w=Math.min(W,H)*.09,h=w*1.7,ps=[[.12,.32],[.12,.72],[.5,.26],[.88,.32],[.88,.72],[.5,.8]];return ps.map(([fx,fy])=>({x:W*fx,y:H*fy,w,h}))};
+  const drawDoors=(ds,hi,col)=>{clear();cross();ds.forEach((d,k)=>{cx.fillStyle='#16181d';cx.fillRect(d.x-d.w/2,d.y-d.h/2,d.w,d.h);cx.strokeStyle=k===hi?col:'rgba(233,237,241,.22)';cx.lineWidth=k===hi?3:1.5;cx.strokeRect(d.x-d.w/2,d.y-d.h/2,d.w,d.h)})};
+  for(let i=0;i<10;i++){const ds=doors(),k=rnd(6),ms=Math.max(60,320-i*28),side=RNG()<.5?-1:1;
+    hud(`<b>Peek</b> · ${i+1}/10`,`Peek <b>${ms} ms</b>`);msg('Eyes on the cross');
+    if(await frames(Math.round((500+RNG()*900)/fms),()=>drawDoors(ds,-1))===null)return null;msg('');
+    const d=ds[k];if(await frames(Math.max(1,Math.round(ms/fms)),()=>{drawDoors(ds,-1);cx.save();cx.beginPath();cx.rect(d.x-d.w/2,d.y-d.h/2,d.w,d.h);cx.clip();enemy(d.x+side*d.w*.22,d.y-d.h*.05,d.w*.42);cx.restore()})===null)return null;
+    drawDoors(ds,-1);msg('Which doorway? Tap it');const c=await waitClick();if(!c||stop)return null;
+    let b=0;ds.forEach((o,j)=>{if(Math.hypot(o.x-c.x,o.y-c.y)<Math.hypot(ds[b].x-c.x,ds[b].y-c.y))b=j});
+    const ok=b===k;if(ok)tot+=100;drawDoors(ds,k,ok?C.ok:C.acc);msg(ok?'+100':'It was this one');if(await sleep(600)===null)return null}
+  return tot}
+
+/* ---- Eye Check: a 7-question quiz that works for any shooter ---- */
+const QCAT={sac:['Target snapping','Finding new targets and jumping your eyes between angles'],pur:['Tracking stability','Keeping moving targets sharp while you follow them'],per:['Peripheral awareness','Noticing movement at the edges while you focus on the center'],foc:['Focus and small detail','Making out small or far targets and refocusing quickly'],fat:['Eye comfort','Dryness, strain and vision fading in long sessions']};
+const QS=[
+  ['Do you lose enemies that pop up away from your crosshair?',{sac:1}],
+  ['Do you forget which angles you already checked?',{sac:.6,per:.4}],
+  ['Do fast enemies look blurry when you follow them?',{pur:1}],
+  ['Do you lose enemies in smoke, effects or crowds?',{pur:.6,per:.4}],
+  ['Do you get killed from the side without seeing it?',{per:1}],
+  ['Are far-away enemies hard to see?',{foc:1}],
+  ['Do your eyes feel tired or dry after playing?',{fat:1,foc:.3}]];
+const QA=['Never','Sometimes','A lot','Always'];
+const QGAMES=['CS2','Valorant','Overwatch 2','Fortnite','Apex Legends','Call of Duty','Rainbow Six Siege','Marvel Rivals'];
+const QPLAN={sac:['snap','spot'],pur:['glide','lock'],per:['flash'],foc:['sharp'],fat:['rest']};
+let Q={step:0,games:[],ans:[]};
+function quizScore(ans){const sum={},max={};QS.forEach(([,w],i)=>{for(const k in w){sum[k]=(sum[k]||0)+w[k]*(ans[i]||0);max[k]=(max[k]||0)+w[k]*3}});const sc={};for(const k in QCAT)sc[k]=Math.round(100*(sum[k]||0)/(max[k]||1));return sc}
+function quizPlan(sc){const order=Object.keys(QCAT).filter(k=>k!=='fat').sort((a,b)=>sc[b]-sc[a]);const plan=[];for(const k of order.slice(0,2))for(const d of QPLAN[k])if(!plan.includes(d))plan.push(d);if(plan.length<3)plan.push(...QPLAN[order[2]].filter(d=>!plan.includes(d)));if(sc.fat>=34)plan.push('rest');return plan.slice(0,5)}
+function quizRender(){const box=$('#qbox');if(!box)return;const n=QS.length;
+  if(Q.step===0&&S.quiz&&!Q.retake)return quizResults(S.quiz);
+  const prog=`<div class="qprog"><u style="width:${Math.round(Q.step/(n+1)*100)}%"></u></div>`;
+  if(Q.step===0){box.innerHTML=prog+`<span class="qstep">Eye Check · about a minute</span><h1>What do you play?</h1><p>Optional. Seven quick questions, any shooter.</p><div class="chips">${QGAMES.map(g=>`<button data-g="${g}" aria-pressed="${Q.games.includes(g)}">${g}</button>`).join('')}</div><div class="qrow"><button class="go" id="qnext">${Q.games.length?'Continue':'Skip'}</button></div>`;return}
+  const [q]=QS[Q.step-1];
+  box.innerHTML=prog+`<span class="qstep">Question ${Q.step} of ${n}</span><h1>${q}</h1><div class="qopts">${QA.map((a,i)=>`<button data-a="${i}" style="animation-delay:${i*40}ms"><span>${a}</span><small>${i+1}</small></button>`).join('')}</div>${Q.step>1?'<div class="qrow"><button id="qback">Back</button></div>':''}`;
+  box.querySelector('.qopts button').focus({preventScroll:true})}
+function quizResults(R){const box=$('#qbox'),sc=R.sc,ks=Object.keys(QCAT).sort((a,b)=>sc[b]-sc[a]),top=ks[0],plan=quizPlan(sc);
+  const low=ks.every(k=>sc[k]<34);
+  box.innerHTML=`<span class="qstep">Your eye profile${R.games&&R.games.length?' · '+R.games.map(esc).join(', '):''}</span>
+  <h1>${low?'No big weak spots.':`Focus on ${QCAT[top][0].toLowerCase()}.`}</h1>
+  <p>${low?'You reported few problems in every area. The full warm-up keeps all five sharp.':`This showed up most in your answers: ${QCAT[top][1].toLowerCase()}. Your plan starts there.`}</p>
+  <div class="qbars">${ks.map(k=>`<div class="qb${k===top&&!low?' top':''}"><div><b>${QCAT[k][0]}</b><span>${QCAT[k][1]}</span></div><i><u style="width:${sc[k]}%"></u></i><em>${sc[k]}</em></div>`).join('')}</div>
+  <h2 style="font-size:24px;margin-top:6px">Your plan</h2>
+  <ol class="qplan">${plan.map(k=>`<li><b>${DR[k].name}</b><span>${DR[k].trains}</span></li>`).join('')}</ol>
+  <div class="qrow"><button class="go" id="qplay">Start my plan</button><button id="qredo">Retake</button></div>
+  <p class="qnote">Higher numbers mean you reported that problem more often. This is a questionnaire about how gaming feels to you, not an eye exam. If you often get headaches, eye pain, double or blurry vision, see an optometrist: training can't fix a prescription or an eye condition.</p>`}
+document.addEventListener('click',e=>{const box=$('#qbox');if(!box||!box.contains(e.target))return;const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.g){const g=t.dataset.g;Q.games=Q.games.includes(g)?Q.games.filter(x=>x!==g):[...Q.games,g];quizRender();return}
+  if(t.id==='qnext'){Q.step=1;pip(880,.12,.04);quizRender();return}
+  if(t.id==='qback'){Q.step--;Q.retake=true;quizRender();return}
+  if(t.dataset.a){Q.ans[Q.step-1]=+t.dataset.a;pip(700+Q.step*60,.1,.035);
+    if(Q.step<QS.length){Q.step++;Q.retake=true;quizRender()}
+    else{S.quiz={sc:quizScore(Q.ans),games:Q.games,d:Date.now()};save();Q={step:0,games:Q.games,ans:[]};pip(990,.25,.05);pip(1480,.35,.04,.12);quizResults(S.quiz)}return}
+  if(t.id==='qredo'){Q={step:0,games:S.quiz?.games||[],ans:[],retake:true};quizRender();return}
+  if(t.id==='qplay'&&!busy){play(quizPlan(S.quiz.sc))}});
+document.addEventListener('keydown',e=>{if(location.hash!=='#quiz'||busy||!/^[1-4]$/.test(e.key))return;const b=document.querySelector(`#qbox [data-a="${+e.key-1}"]`);if(b)b.click()});
+
+/* ---- session flow ---- */
+function overlay(html){const o=$('#ov');o.innerHTML=html;o.hidden=false}
+async function play(keys,daily=false){
+  if(busy)return;busy=true;stop=false;if(location.hash!=='#play')location.hash='play';show('play');$('#ov').hidden=true;
+  $('#ans').innerHTML='';fit();await measure();
+  const warm=keys.length>1&&!daily,scale=[...Array(10)].map((_,i)=>String(i+1));let before=null,j=0;
+  if(warm){overlay(`<h2>How clear does your screen feel?</h2><p>1 is blurry and tired, 10 is crisp. Rate it now and again after the four drills. It's how it feels to you, not an eye test.</p>`);
+    const r=await choose(scale);if(r===null||stop)j=keys.length+1;else before=r+1}
+  for(;j<keys.length;j++){
+    const k=keys[j],d=DR[k];
+    overlay(`<h2>${d.name}</h2><p>${d.trains}. Screen measured at ${hz} Hz, so one frame lasts ${fms.toFixed(1)} ms.</p>`);
+    const go=await choose(['Start','Skip']);if(go===null||stop)break;if(go===1)continue;$('#ov').hidden=true;$('#skip').hidden=false;
+    if(daily)RNG=seeded('prism-'+dayKey(new Date()));
+    const v=await RUN[k]();RNG=Math.random;$('#skip').hidden=true;msg('');hud('','');clear();if(skip){skip=false;stop=false;continue}if(v===null||stop)break;if(d.rest){pip(880,.25,.05);pip(1320,.35,.04,.12);continue}pip(990,.15,.04);
+    const prev=S.best[k],nb=prev==null||(d.low?v<prev:v>prev);if(nb)S.best[k]=v;
+    const tk=dayKey(new Date());if(!S.days.includes(tk))S.days.push(tk);S.runs++;
+    S.hist.push({k,v,d:Date.now()});if(S.hist.length>300)S.hist.shift();
+    if(daily&&S.dly[tk]==null){S.dly[tk]=v;postDaily()}
+    save();render();postScore();
+    clear();overlay(`<p>${daily?'Daily Run · '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}):d.name}${nb?' · new best':''}</p><div class="big">${d.fmt(v)}</div><p>${SK[k][0]} rank ${rankOf(d.score(v)*4)} · Overall rank ${rankOf(total())}</p>`);
+    const nx=await choose([j<keys.length-1?'Next drill':'Done']);if(nx===null||stop)break;
+  }
+  if(warm&&before&&j===keys.length&&!stop){
+    overlay(`<h2>And now?</h2><p>Same question after your warm-up: how clear does your screen feel?</p>`);
+    const r=await choose(scale);
+    if(r!==null&&!stop){const after=r+1,d=after-before;S.clar.push({b:before,a:after,d:Date.now()});if(S.clar.length>200)S.clar.shift();save();render();
+      overlay(`<p>Clarity check</p><div class="big">${before} → ${after}</div><p>${d>0?`Your screen feels ${d} point${d>1?'s':''} clearer than when you started.`:d===0?'Same as when you started. Keep logging it and watch the trend.':'Feels a little less clear. Your eyes may be tired: look at something far away for a minute.'}</p>`);
+      await choose(['Done'])}}
+  busy=false;stop=false;skip=false;$('#skip').hidden=true;$('#ans').innerHTML='';msg('');hud('','');if(location.hash==='#play')location.hash=back;show(location.hash.slice(1)||'home')
+}
+function idleOverlay(){overlay(`<h2>See it clearer.</h2><p>Four drills, about five minutes. Each one speeds up when you're right and eases off when you miss. Press Esc to quit.</p><div class="row"><button class="go" id="ovgo">Start full warm-up</button></div>`)}
+document.addEventListener('click',e=>{const db=e.target.closest('#dfplay');if(db&&!busy){play([dailyKey()],S.dly[dayKey(new Date())]==null);return}const b=e.target.closest('#ovgo,#daily,.drill');if(!b)return;if(busy){if(b.matches('.drill,#daily'))return;}if(b.matches('.drill'))play([b.dataset.k]);else play(ORDER)});
+$('#skip').addEventListener('click',()=>{if(busy){skip=true;quit()}});
+$('#copy').addEventListener('click',async()=>{const t=total(),txt=`My PRISM rank: ${rankOf(t)}. `+ORDER.filter(k=>S.best[k]!=null).map(k=>SK[k][0]+' '+rankOf(DR[k].score(S.best[k])*4)).join(' · ');try{await navigator.clipboard.writeText(txt);$('#copied').textContent='Copied'}catch(e){$('#copied').textContent=txt}});
+
+
+/* ---- sign-in + leaderboard ---- */
+let db=null,uid=null,canW=null,tag='',board=[],auth='loading',lastPost='',posting=Promise.resolve();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rankOf=t=>RANKS.find(r=>t>=r[0])[1];
+function setAuth(a){auth=a;const box=$('#acctbox'),ac=$('#acct');
+  const form=(btn)=>`<form id="tagf"><input id="tagin" maxlength="16" placeholder="Gamer tag" autocomplete="off" value="${esc(tag)}" aria-label="Gamer tag"><button class="go">${btn}</button></form><p id="tagerr"></p>`;
+  let h='<h2>Your account</h2>';
+  if(a==='none')h+='<p>Sign-in works when PRISM is opened on claude.ai. Your scores are still saved in this browser.</p>';
+  else if(a==='loading')h+='<p>Connecting…</p>';
+  else if(a==='slow')h+='<p>This is taking a while. The leaderboard will appear when it connects.</p>';
+  else if(a==='out')h+='<p>Sign in to join the leaderboard and keep your scores on every device.</p><p><a href="https://claude.ai/login">Sign in with your Claude account</a> (claude.ai/login), then reopen this page.</p>';
+  else if(a==='tag')h+='<p>You\'re signed in. Pick a gamer tag to show on the leaderboard.</p>'+form('Join');
+  else{const pos=board.findIndex(r=>r.id===uid);h+=`<div class="me"></div><p>${rankOf(total())}${pos>=0?' · #'+(pos+1)+' on the board':''}</p><p>Your best scores sync automatically after each drill.</p>`+(canW===false?'<p>You can view the leaderboard but not post to it. Ask the owner to make you a Contributor.</p>':'')+form('Change tag')}
+  box.innerHTML=h;const me=box.querySelector('.me');if(me)me.textContent=tag;
+  ac.textContent=a==='in'?tag:'Sign in';}
+function renderBoard(){
+  $('#lbrows').innerHTML=board.map((r,i)=>`<div class="lr${i<3?' top':''}${r.id===uid?' me':''}"><span class="n">${i+1}</span><span class="t"></span><span class="r"></span><span class="s"></span></div>`).join('');
+  [...$('#lbrows').children].forEach((el,i)=>{const r=board[i];el.querySelector('.t').textContent=typeof r.tag==='string'?r.tag:'Player';const t=Number(r.total)||0;el.querySelector('.r').innerHTML=badge(rankOf(t));el.querySelector('.s').textContent=t});
+  $('#lbnote').textContent=board.length?'':'No scores yet. Finish a drill to be first.';
+  if(auth==='in'&&!document.activeElement?.closest?.('#acctbox'))setAuth('in');}
+function postScore(){if(!db||!uid||!tag||canW===false)return;const body={tag,total:total(),best:Object.assign({},S.best),at:Date.now()};const key=JSON.stringify([body.tag,body.total,body.best]);if(key===lastPost)return;lastPost=key;
+  posting=posting.then(()=>db.doc('scores/'+uid).set(body)).catch(e=>{lastPost='';if(e?.code==='invalid_argument'){canW=false;setAuth(auth)}})}
+async function cloud(){
+  if(!window.claude?.use){setAuth('none');$('#lbnote').textContent='The leaderboard appears when PRISM is opened on claude.ai.';return}
+  const timer=setTimeout(()=>{if(auth==='loading')setAuth('slow')},10000);
+  try{
+    const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!d||!u){clearTimeout(timer);setAuth('out');$('#lbnote').textContent='Sign in to see the leaderboard.';return}
+    db=d;uid=await u.id();try{canW=await u.can('data.write')}catch(e){canW=null}
+    if(!uid){clearTimeout(timer);setAuth('out');return}
+    db.collection('scores').orderBy('total','desc').limit(100).onSnapshot(sn=>{if(!sn.metadata.fromCache)clearTimeout(timer);board=sn.docs.map(x=>Object.assign({id:x.id},x.data()));renderBoard()},()=>{clearTimeout(timer);$('#lbnote').textContent="The leaderboard can't be reached right now."});
+    const me=await db.doc('scores/'+uid).get();
+    if(me.exists){const m=me.data()||{};tag=typeof m.tag==='string'?m.tag:'';const b=m.best||{};let ch=false;
+      ORDER.forEach(k=>{const v=b[k];if(typeof v==='number'&&(S.best[k]==null||(DR[k].low?v<S.best[k]:v>S.best[k]))){S.best[k]=v;ch=true}});
+      if(ch){save();render()}lastPost=JSON.stringify([tag,Number(m.total)||0,m.best||{}])}
+    clearTimeout(timer);setAuth(tag?'in':'tag');if(tag)postScore();subDaily();postDaily();
+  }catch(e){clearTimeout(timer);setAuth('out')}
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='tagf')return;e.preventDefault();const v=$('#tagin').value.trim();
+  if(!/^[A-Za-z0-9_.-]{3,16}$/.test(v)){$('#tagerr').textContent='Use 3 to 16 letters, numbers, dots, dashes or underscores.';return}
+  tag=v;setAuth('in');postScore();postDaily()});
+$('#buy').addEventListener('click',()=>{$('#buynote').textContent='Checkout is coming soon. Pro is not on sale yet, and no payment has been taken.'});
+$('#acct').addEventListener('click',()=>{location.hash='leaderboard'});
+/* ---- Daily ranking: compares today's official run with everyone who played ---- */
+let dailyRuns=[],dailyUnsub=null;
+function dailyPlace(){const dv=S.dly[dayKey(new Date())];if(dv==null)return{n:0};
+  const n=dailyRuns.length,idx=dailyRuns.findIndex(r=>r.id===uid);
+  if(idx<0||n<2)return{n:idx<0?0:1,tier:RANKS.find(r=>dv>=r[0])[1]}; // too few players: rank from your points alone
+  const beat=(n-1-idx)/(n-1);return{n,pos:idx+1,top:Math.max(1,Math.round((idx+1)/n*100)),tier:RANKS.find(r=>Math.max(1,Math.round(beat*1000))>=r[0])[1]}}
+function subDaily(){if(!db||dailyUnsub)return;const tk=dayKey(new Date());
+  dailyUnsub=db.collection('dailyruns').where('day','==',tk).limit(1000).onSnapshot(sn=>{dailyRuns=sn.docs.map(x=>Object.assign({id:x.id},x.data())).filter(r=>typeof r.v==='number'&&r.ver===2).sort((a,b)=>b.v-a.v);renderExtras()},()=>{})}
+function postDaily(){const tk=dayKey(new Date()),v=S.dly[tk];if(v==null||!db||!uid||canW===false)return;
+  db.doc('dailyruns/'+uid).set({day:tk,v,k:dailyKey(),ver:2,tag:tag||'Player',at:Date.now()}).catch(()=>{})}
+/* ---- Home profile, Daily Flash, Stats extras ---- */
+const SK={flash:['Speed','Scanner','You catch fast flashes before they vanish.'],spot:['Search','Hunter','You find the target in a crowd fast.'],sharp:['Clarity','Hawkeye','You spot faint detail others miss.'],lock:['Tracking','Tracker','You keep several moving targets locked.']};
+SK.snap=['Snapping','Snapper','You jump to new targets and read them fast.'];SK.reflex=['Reaction','',''];SK.count=['Glance','',''];SK.odd=['Contrast','',''];SK.peek=['Peeks','',''];SK.glide=['Pursuit','Glider','You keep fast targets sharp as they move.'];SK.rest=['Eye break','',''];
+const DIRS=['right','bottom-right','bottom','bottom-left','left','top-left','top','top-right'];
+function renderExtras(){
+  const sc=k=>S.best[k]!=null?DR[k].score(S.best[k]):0;
+  const top=ORDER.filter(k=>S.best[k]!=null).sort((a,b)=>sc(b)-sc(a))[0];
+  $('#ptype').innerHTML=top?`Player type: <b style="color:var(--ink)">${SK[top][1]}</b>. ${SK[top][2]}`:'Play any drill to reveal your player type.';
+  // daily
+  const tk=dayKey(new Date()),dv=S.dly[tk],dk=dailyKey(),now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),mins=Math.round((mid-now)/60000);
+  $('#dfdate').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('#dftopempty').hidden=dailyRuns.length>0;
+  $('#dfval').textContent=dv!=null?DR[dk].fmt(dv):'–';$('#dfname').innerHTML=`<b>${DR[dk].name}</b><span>${DR[dk].trains}.</span>`;
+  $('#dfnote').textContent=dv!=null?`Today's official run is done. Next run in ${Math.floor(mins/60)}h ${mins%60}m.`:'One official attempt today.';
+  $('#dfplay').textContent=dv!=null?'Practice run':"Play today's run";$('#dfcopy').hidden=dv==null;
+  const dr=dailyPlace();$('#dfrank').innerHTML=dv==null?'':`${badge(rankOf(total()),true)}${dr.n>1?`<small>#${dr.pos} of ${dr.n} today · top ${dr.top}%</small>`:`<small>${dr.n===1?"You're the first player today":'Sign in to compare with today\'s players'}</small>`}`;
+  $('#dftop').innerHTML=dailyRuns.slice(0,10).map((r,i)=>`<li class="${r.id===uid?'me':''}"><span class="n">#${i+1}</span><span class="t"></span><span class="v">${DR[dk].fmt(Number(r.v))}</span></li>`).join('');
+  [...$('#dftop').children].forEach((li,i)=>li.querySelector('.t').textContent=typeof dailyRuns[i].tag==='string'?dailyRuns[i].tag:'Player');
+  if(dv==null&&dailyRuns.length)$('#dfnote').textContent=`${dailyRuns.length} player${dailyRuns.length>1?'s have':' has'} run today. One official attempt.`;
+  // blind-spot map
+  const sp=S.spots,P=(a,r)=>`${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`;
+  $('#spot').innerHTML=DIRS.map((_,k)=>{const a0=(k-.5)*Math.PI/4+.03,a1=(k+.5)*Math.PI/4-.03,t=sp.t[k],rate=t?sp.h[k]/t:null,am=k*Math.PI/4;
+    return `<path d="M${P(a0,34)} L${P(a0,118)} A118 118 0 0 1 ${P(a1,118)} L${P(a1,34)} A34 34 0 0 0 ${P(a0,34)}Z" fill="#fff" fill-opacity="${rate==null?.04:(.1+rate*.85).toFixed(2)}" stroke="rgba(255,255,255,.25)"/>`+
+      (rate==null?'':`<text x="${(Math.cos(am)*80).toFixed(1)}" y="${(Math.sin(am)*80+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="${rate>.55?'#0d0e10':'#f4f5f6'}">${Math.round(rate*100)}%</text>`)}).join('')+
+    '<circle r="26" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.3)"/><path d="M-8 0H8M0 -8V8" stroke="#fff" stroke-width="2"/>';
+  const seen=DIRS.map((d,k)=>({d,t:sp.t[k],r:sp.t[k]?sp.h[k]/sp.t[k]:1})).filter(x=>x.t>=3);
+  $('#spotnote').textContent=seen.length<3?'Play Flash Scan a few times to fill in the map.':`Your weakest direction is ${seen.sort((a,b)=>a.r-b.r)[0].d}. Train it by keeping your eyes centered and widening your focus that way.`;
+}
+$('#dfcopy').addEventListener('click',async()=>{const dv=S.dly[dayKey(new Date())];if(dv==null)return;const txt=`PRISM Daily Run · ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${DR[dailyKey()].name} · ${DR[dailyKey()].fmt(dv)}${(()=>{const d=dailyPlace();return(d.n>1?` · #${d.pos} of ${d.n}`:'')+' · '+rankOf(total())})()}. Same run for everyone. Can you beat it?`;
+  try{await navigator.clipboard.writeText(txt);$('#dfnote').textContent='Copied. Paste it anywhere.'}catch(e){$('#dfnote').textContent=txt}});
+
+/* ---- Home: the clarity lens. A blurry game scene; the glass lens shows it sharp. ---- */
+/* ---- Home: light through a prism, carried over from the first prototype ---- */
+function initBeam(){const bm=$('#beam');if(!bm)return;const bx=bm.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,on=false;
+  const fitB=()=>{const r=bm.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;bm.width=Math.round(W*d);bm.height=Math.round(H*d);bx.setTransform(d,0,0,d,0,0);if(still)draw(0);else kick()};
+  new ResizeObserver(fitB).observe(bm);
+  function draw(ts){const vis=!$('#v-home').hidden&&!document.hidden;if(!W){on=false;return}const t=still?0:ts/1000;
+    bx.clearRect(0,0,W,H);
+    const px=W*.42,py=H*.54,s=Math.min(W,H)*.3,A=[px,py-s],B=[px-s*.9,py+s*.6],Cc=[px+s*.9,py+s*.6],hit=[px-s*.45,py],out=[px+s*.42,py+s*.02];
+    bx.lineWidth=2.5;bx.strokeStyle='rgba(245,247,250,.9)';bx.beginPath();bx.moveTo(0,H*.64);bx.lineTo(...hit);bx.stroke();
+    const k=(t*.55)%1,qx=hit[0]*k,qy=H*.64+(hit[1]-H*.64)*k,g=bx.createRadialGradient(qx,qy,0,qx,qy,20);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');bx.fillStyle=g;bx.fillRect(qx-20,qy-20,40,40);
+    bx.strokeStyle='rgba(245,247,250,.5)';bx.lineWidth=2;bx.beginPath();bx.moveTo(...hit);bx.lineTo(...out);bx.stroke();
+    const tx=W*.88,ty=H*.5,tr=Math.min(W,H)*.1;
+    [['#F5F7FA',-.09],['#5EEBFF',0],['#A78BFA',.1]].forEach(([c,o],i)=>{const ey=ty+o*H*1.05+Math.sin(t*1.2+i)*2;bx.strokeStyle=c;bx.globalAlpha=.9;bx.lineWidth=2;bx.beginPath();bx.moveTo(...out);bx.lineTo(tx-tr*.2,ey);bx.stroke();bx.globalAlpha=1});
+    bx.strokeStyle='rgba(245,247,250,.2)';bx.lineWidth=1;[1,.66,.33].forEach(f=>{bx.beginPath();bx.arc(tx,ty,tr*f,0,7);bx.stroke()});
+    bx.fillStyle='#F5F7FA';bx.beginPath();bx.arc(tx,ty,tr*.14+Math.sin(t*3)*.8,0,7);bx.fill();
+    bx.beginPath();bx.moveTo(...A);bx.lineTo(...B);bx.lineTo(...Cc);bx.closePath();
+    const pg=bx.createLinearGradient(B[0],A[1],Cc[0],B[1]);pg.addColorStop(0,'rgba(255,255,255,.12)');pg.addColorStop(.5,'rgba(255,255,255,.03)');pg.addColorStop(1,'rgba(167,139,250,.12)');bx.fillStyle=pg;bx.fill();
+    const eg=bx.createLinearGradient(A[0],A[1],A[0],B[1]);eg.addColorStop(0,'#ffffff');eg.addColorStop(.6,'#c9ced4');eg.addColorStop(1,'#e9edf1');bx.strokeStyle=eg;bx.lineWidth=1.4;bx.stroke();
+    const gk=(Math.sin(t*.8)+1)/2,gx=A[0]+(B[0]-A[0])*gk,gy=A[1]+(B[1]-A[1])*gk;bx.strokeStyle='rgba(255,255,255,.95)';bx.lineWidth=2;bx.beginPath();bx.moveTo(gx,gy);bx.lineTo(gx+(B[0]-A[0])*.12,gy+(B[1]-A[1])*.12);bx.stroke();
+    if(!still&&vis)requestAnimationFrame(draw);else on=false}
+  const kick=()=>{if(!on&&!still){on=true;requestAnimationFrame(draw)}};
+  window.addEventListener('hashchange',()=>setTimeout(kick,30));document.addEventListener('visibilitychange',kick);kick()}
+function initDemo(){
+  const c=$('#lens');if(!c)return;const g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sharp=document.createElement('canvas'),soft=document.createElement('canvas'),tiny=document.createElement('canvas');
+  let w=0,h=0,d=1,mx=null,my=null,lx=0,ly=0,raf=0;
+  function scene(q,W,H){ // a simple corridor with crates and one player peeking a doorway
+    const sk=q.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#5d6773');sk.addColorStop(.52,'#3a414a');sk.addColorStop(.53,'#2a2f35');sk.addColorStop(1,'#16181b');q.fillStyle=sk;q.fillRect(0,0,W,H);
+    const vx=W*.56,vy=H*.5;q.strokeStyle='rgba(255,255,255,.07)';q.lineWidth=1;
+    for(let i=-6;i<=12;i++){q.beginPath();q.moveTo(vx,vy);q.lineTo(W*i/6,H);q.stroke()}
+    for(let i=1;i<7;i++){const y=vy+(H-vy)*(i/7)**1.6;q.beginPath();q.moveTo(0,y);q.lineTo(W,y);q.stroke()}
+    q.fillStyle='#454d57';q.beginPath();q.moveTo(0,0);q.lineTo(W*.3,H*.22);q.lineTo(W*.3,H*.68);q.lineTo(0,H);q.fill();
+    q.fillStyle='#3b424b';q.beginPath();q.moveTo(W,0);q.lineTo(W*.76,H*.24);q.lineTo(W*.76,H*.66);q.lineTo(W,H);q.fill();
+    q.fillStyle='#6b7480';q.fillRect(W*.3,H*.22,W*.46,H*.44);
+    q.fillStyle='#14171a';q.fillRect(W*.5,H*.3,W*.12,H*.36); // doorway
+    q.strokeStyle='rgba(255,255,255,.22)';for(let i=0;i<6;i++){q.beginPath();q.moveTo(W*.32,H*(.26+i*.07));q.lineTo(W*.48,H*(.26+i*.07));q.stroke()}
+    q.fillStyle='#d9e0e6';q.font=`600 ${Math.round(H*.07)}px "Inter Tight",sans-serif`;q.fillText('B',W*.665,H*.33);
+    const ex=W*.6,ey=H*.53,s=H*.05;q.fillStyle='#eef2f5';q.beginPath();q.arc(ex,ey-s*1.1,s*.55,0,7);q.fill();q.beginPath();q.ellipse(ex,ey+s*.4,s*.95,s*.9,0,Math.PI,0);q.fill();q.fillRect(ex-s*.95,ey+s*.38,s*1.9,s*.9);
+    const box=(x,y,bw,bh,col)=>{q.fillStyle=col;q.fillRect(x,y,bw,bh);q.strokeStyle='rgba(255,255,255,.16)';q.strokeRect(x+.5,y+.5,bw-1,bh-1);q.beginPath();q.moveTo(x,y);q.lineTo(x+bw,y+bh);q.moveTo(x+bw,y);q.lineTo(x,y+bh);q.stroke()};
+    box(W*.12,H*.66,W*.17,H*.22,'#6e5c46');box(W*.2,H*.54,W*.12,H*.13,'#806b52');box(W*.78,H*.7,W*.15,H*.2,'#58606b');
+    q.strokeStyle='#ffffff';q.lineWidth=2;const cx0=W*.5,cy0=H*.52;q.beginPath();q.moveTo(cx0-12,cy0);q.lineTo(cx0-4,cy0);q.moveTo(cx0+4,cy0);q.lineTo(cx0+12,cy0);q.moveTo(cx0,cy0-12);q.lineTo(cx0,cy0-4);q.moveTo(cx0,cy0+4);q.lineTo(cx0,cy0+12);q.stroke()}
+  function build(){const r=c.getBoundingClientRect();d=Math.min(2,window.devicePixelRatio||1);w=r.width;h=r.height;if(!w||!h)return;
+    for(const k of[c,sharp,soft]){k.width=Math.round(w*d);k.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);
+    const sq=sharp.getContext('2d');sq.setTransform(d,0,0,d,0,0);scene(sq,w,h);
+    // blur that works in every browser: shrink to a tenth, then scale back up smoothly
+    const fq=soft.getContext('2d');fq.imageSmoothingEnabled=true;fq.imageSmoothingQuality='high';
+    if(typeof fq.filter==='string'&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){fq.filter=`blur(${Math.round(7*d)}px)`;fq.drawImage(sharp,0,0);fq.filter='none'}
+    else{ // fallback blur: step down in size, then back up, so it stays smooth
+      const mid=document.createElement('canvas');mid.width=Math.max(16,Math.round(sharp.width/4));mid.height=Math.max(12,Math.round(sharp.height/4));const mq=mid.getContext('2d');mq.imageSmoothingQuality='high';mq.drawImage(sharp,0,0,mid.width,mid.height);
+      tiny.width=Math.max(8,Math.round(mid.width/3));tiny.height=Math.max(6,Math.round(mid.height/3));const tq=tiny.getContext('2d');tq.imageSmoothingQuality='high';tq.drawImage(mid,0,0,tiny.width,tiny.height);
+      mq.clearRect(0,0,mid.width,mid.height);mq.drawImage(tiny,0,0,mid.width,mid.height);fq.drawImage(mid,0,0,soft.width,soft.height)}
+    fq.fillStyle='rgba(10,12,14,.32)';fq.fillRect(0,0,soft.width,soft.height);
+    lx=lx||w*.42;ly=ly||h*.55;draw(performance.now())}
+  new ResizeObserver(build).observe(c);
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;kick()});
+  c.addEventListener('pointerleave',()=>{mx=null;kick()});
+  function draw(t){if(!w)return;const R=Math.min(w,h)*.24;
+    let tx,ty;if(mx!=null){tx=mx;ty=my}else{const k=still?0:t/1000;tx=w*(.52+.2*Math.sin(k*.55));ty=h*(.52+.16*Math.sin(k*.9+1))}
+    lx+=(tx-lx)*(still?1:.14);ly+=(ty-ly)*(still?1:.14);
+    g.clearRect(0,0,w,h);g.drawImage(soft,0,0,w,h);
+    g.save();g.beginPath();g.arc(lx,ly,R,0,7);g.clip();g.drawImage(sharp,(-lx*.06),(-ly*.06),w*1.06,h*1.06);g.restore(); // slight magnification
+    // glass rim with a thin prismatic fringe and a soft highlight
+    g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(lx,ly,R,0,7);g.stroke();
+    g.lineWidth=1.2;g.strokeStyle='rgba(170,230,255,.55)';g.beginPath();g.arc(lx,ly,R-2.5,0,7);g.stroke();
+    g.strokeStyle='rgba(255,205,238,.45)';g.beginPath();g.arc(lx,ly,R+2.5,0,7);g.stroke();
+    const hl=g.createLinearGradient(lx-R,ly-R,lx+R*.2,ly);hl.addColorStop(0,'rgba(255,255,255,.22)');hl.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=hl;g.beginPath();g.arc(lx,ly,R,Math.PI*.95,Math.PI*1.75);g.arc(lx,ly,R*.72,Math.PI*1.75,Math.PI*.95,true);g.closePath();g.fill();
+    g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(lx-R*.5,ly-R*.58,R*.09,R*.04,-.7,0,7);g.fill();
+    const moving=Math.abs(tx-lx)+Math.abs(ty-ly)>.3;
+    if(!still&&!$('#v-home').hidden&&!document.hidden&&(mx==null||moving))raf=requestAnimationFrame(draw);else raf=0}
+  function kick(){if(!raf)raf=requestAnimationFrame(draw)}
+  window.addEventListener('hashchange',()=>setTimeout(kick,50));document.addEventListener('visibilitychange',kick);
+  document.fonts?.ready?.then(build);kick();
+}
+function initReveal(){const els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))}
+
+function start(d){initDemo();initBeam();initReveal();load(d);render();show(location.hash.slice(1)||'home');measure();setAuth('loading');cloud()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
